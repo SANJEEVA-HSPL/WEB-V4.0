@@ -1,452 +1,522 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+<!-- CM001 - Document Meta Tags PWA Setup And Favicon -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sanjeeva Lab Report Terminal</title>
-<link rel="icon" type="image/png" href="https://sanjeeva-hspl.github.io/SM-IMG/01-SMH-FEVICON_ICON.png">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SMH ALG - Lab">
+<title>SMH ALG - Lab</title>
+<link id="faviconLink" rel="icon" type="image/png" href="https://pub-78048a60f0da4f3ea04ceaf5cc1d2002.r2.dev/sanjeva-hospital-fevicon-icon.png">
+<link id="appleTouchIconLink" rel="apple-touch-icon" href="https://pub-78048a60f0da4f3ea04ceaf5cc1d2002.r2.dev/sanjeva-hospital-fevicon-icon.png">
+<link id="manifestLink" rel="manifest" href="">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700&family=Roboto+Slab:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;600;700;800&family=Roboto+Slab:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-* { font-family: 'Roboto Slab', 'Noto Sans Telugu', serif; box-sizing: border-box; scrollbar-width: none; -ms-overflow-style: none; }
-*::-webkit-scrollbar { display: none; }
-body { margin: 0; padding: 0; background-color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; color: #1e293b; overflow-x: hidden; overflow-y: auto; }
 
-.a4-page { width: 210mm; min-height: 297mm; background: #fff; padding: 6mm; position: relative; box-sizing: border-box; overflow: hidden; margin: 10px auto; box-shadow: 0 10px 25px rgba(0,0,0,.12); }
-.page-border { position: absolute !important; top: 6mm; left: 6mm; right: 6mm; bottom: 6mm; border: 1.5px solid #115e59; display: block !important; pointer-events: none; z-index: 50; }
+/* CM002 - Body Base Styles And Global Typography */
+body{margin:0;padding:0;background-color:#f8fafc;min-height:100vh;display:flex;flex-direction:column;color:#0f172a;overflow-x:auto;overflow-y:auto;font-family:'Roboto Slab','Noto Serif Telugu',serif;}
+*{font-family:'Roboto Slab','Noto Serif Telugu',serif;box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none;}
+*::-webkit-scrollbar{display:none;}
 
-.btn-3d { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 2px 10px; border-radius: 6px; font-weight: 800; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: white; text-shadow: 0 -1px 1px rgba(0,0,0,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 4px 6px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.2); border: 1px solid rgba(0,0,0,0.2); transition: all 0.1s ease; cursor: pointer; white-space: nowrap; height: 22px; }
-.btn-3d:active { box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.1); transform: translateY(2px); text-shadow: none; }
-.btn-blue { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); border-color: #1d4ed8; }
-.btn-teal { background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%); border-color: #0f766e; }
-.btn-emerald { background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-color: #047857; }
-.btn-rose { background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%); border-color: #be123c; }
-.btn-indigo { background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%); border-color: #4338ca; }
-.input-3d { background: #ffffff; border: 1px solid #cbd5e1; box-shadow: inset 0 2px 4px rgba(0,0,0,0.06); padding: 2px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 800; color: #1e293b; outline: none; height: 22px; transition: all 0.2s; }
-.input-3d:focus { border-color: #0d9488; box-shadow: inset 0 2px 4px rgba(13,148,136,0.1), 0 0 0 2px rgba(13,148,136,0.2); }
+/* CM003 - Login Overlay Section Styles */
+#loginContainer{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;z-index:50;position:fixed;inset:0;background:#ffffff;padding:12px;}
+body.authenticated>#loginContainer{display:none !important;}
+body:not(.authenticated)>section,body:not(.authenticated)>main,body:not(.authenticated)>#confirmModal,body:not(.authenticated)>#toastNotification,body:not(.authenticated)>.modal-overlay{display:none !important;}
+.login-title-shadow{text-shadow:0 2px 4px rgba(15,118,110,0.28);}
+.hd-label-text{text-shadow:0 1px 2px rgba(15,118,110,0.22);letter-spacing:0.06em;}
+.icon-hd-shadow{filter:drop-shadow(0 1.5px 2px rgba(15,118,110,0.38));}
+.stylish-hr{height:2.5px;width:82%;margin:5px auto 8px auto;background:linear-gradient(90deg,transparent 0%,#0d9488 25%,#0f766e 50%,#0d9488 75%,transparent 100%);border-radius:999px;position:relative;}
 
-.print-hidden { display: block; }
-.direct-input { border: none; border-bottom: 1px dashed #cbd5e1; background: transparent; padding: 2px 4px; outline: none; transition: all 0.2s; font-size: inherit; font-weight: inherit; font-family: inherit; width: 100%; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
-.direct-input:focus { border-bottom: 2px solid #0d9488; background: #f0fdfa; }
+/* CM004 - Compact Top Navigation Bar Inputs And 3D Buttons */
+.btn-3d{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:2px 9px;border-radius:6px;font-weight:800;font-size:9.5px;text-transform:uppercase;letter-spacing:0.04em;color:white;text-shadow:0 -1px 1px rgba(0,0,0,0.35);box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 3px 5px rgba(0,0,0,0.16),0 1px 2px rgba(0,0,0,0.2);border:1px solid rgba(0,0,0,0.25);transition:all 0.12s ease;cursor:pointer;white-space:nowrap;height:24px;}
+.btn-3d:active{box-shadow:inset 0 2px 4px rgba(0,0,0,0.35);transform:translateY(1.5px);text-shadow:none;}
+.btn-blue{background:linear-gradient(180deg,#3b82f6 0%,#1d4ed8 100%);border-color:#1e40af;}
+.btn-rose{background:linear-gradient(180deg,#f43f5e 0%,#be123c 100%);border-color:#9f1239;}
+.btn-teal{background:linear-gradient(180deg,#14b8a6 0%,#0f766e 100%);border-color:#115e59;}
+.btn-emerald{background:linear-gradient(180deg,#10b981 0%,#047857 100%);border-color:#065f46;}
+.btn-indigo{background:linear-gradient(180deg,#6366f1 0%,#4338ca 100%);border-color:#3730a3;}
+.btn-amber{background:linear-gradient(180deg,#f59e0b 0%,#b45309 100%);border-color:#92400e;}
+.input-3d{background:#ffffff;border:1px solid #cbd5e1;box-shadow:inset 0 1px 3px rgba(0,0,0,0.06);padding:1px 7px;border-radius:5px;font-size:10px;font-weight:800;color:#0f172a;outline:none;height:24px;transition:all 0.2s;}
+.input-3d:focus{border-color:#0d9488;box-shadow:0 0 0 2px rgba(13,148,136,0.25);}
 
-.receipt-slip-segment { width: 200mm; height: 124mm; border: 2.5px solid #1e3a8a; border-radius: 8px; padding: 4mm 6mm; position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; background-color: #ffffff; overflow: hidden; margin: 0 auto; }
-.watermark-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 180px; height: 180px; object-fit: contain; opacity: .03; z-index: 0; pointer-events: none; }
-.slip-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 4px; margin-bottom: 6px; z-index: 10; }
-.slip-logo { height: 48px; width: 56px; object-fit: contain; }
-.slip-title-container { display: flex; align-items: center; gap: 12px; flex-grow: 1; }
-.slip-hospital-name { font-size: 1.6rem; font-weight: 800; color: #1e3a8a; text-transform: uppercase; line-height: 1; letter-spacing: 0.03em; white-space: nowrap; }
+/* CM005 - Modals And Boxless Popups Styles */
+.modal-overlay{display:none !important;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+.modal-overlay.active{display:flex !important;}
+.modal-content{background:#ffffff;padding:18px 20px;border-radius:12px;text-align:center;min-width:280px;max-width:90vw;box-shadow:0 20px 40px rgba(0,0,0,0.3);border:1px solid #cbd5e1;}
+.boxless-popup-card{background:#ffffff;padding:14px 18px;border-radius:10px;text-align:center;min-width:250px;max-width:88vw;box-shadow:0 12px 28px rgba(0,0,0,0.25);}
 
-.receipt-headline { font-size: 0.85rem; font-weight: 800; color: #1e3a8a; text-decoration: underline; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; margin-top: 2px; margin-bottom: 6px; z-index: 10; }
-.line-input { border: none; border-bottom: 1.5px dotted #1e3a8a; outline: none; padding: 0 4px; font-weight: 800; color: #b91c1c; text-align: center; background: transparent; font-size: 0.75rem; display: inline-block; vertical-align: bottom; }
-.line-input:focus { border-bottom: 1.5px solid #b91c1c; background: #fffbeb; }
-.date-picker-wrapper { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
-.date-picker-hidden { position: absolute; opacity: 0; width: 100%; height: 100%; top: 0; left: 0; cursor: pointer; }
-.date-display-field { border-bottom: 1.5px dotted #1e3a8a; padding: 0 4px; font-weight: 800; color: #b91c1c; font-size: 0.75rem; text-align: center; min-width: 90px; }
-.calendar-icon-btn { color: #1e3a8a; margin-left: 3px; font-size: 0.75rem; cursor: pointer; }
-.gender-select { border-bottom: 1.5px dotted #1e3a8a; background: transparent; color: #b91c1c; font-weight: 800; font-size: 0.75rem; outline: none; cursor: pointer; text-align-last: center; padding-right: 5px; }
-.referred-select { border-bottom: 1.5px dotted #1e3a8a; background: transparent; color: #b91c1c; font-weight: 800; font-size: 0.75rem; outline: none; cursor: pointer; max-width: 100%; }
+/* CM006 - A4 Multi-Page Lab Report Canvas And Corner Borders */
+.a4-page{width:210mm;min-width:210mm;height:297mm;min-height:297mm;max-height:297mm;background:#ffffff;padding:7mm;position:relative;box-sizing:border-box;overflow:hidden;margin:10px auto;box-shadow:0 4px 20px rgba(15,23,42,0.12),0 1px 4px rgba(15,23,42,0.08);border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between;}
+.page-border{position:absolute !important;top:5mm;left:5mm;right:5mm;bottom:5mm;border:2px solid #0f766e;outline:1px solid #115e59;outline-offset:-4px;display:block !important;pointer-events:none;z-index:50;}
+.corner-ornament{position:absolute;width:18px;height:18px;border-color:#0f766e;border-style:solid;z-index:55;pointer-events:none;}
+.corner-tl{top:-3px;left:-3px;border-width:4px 0 0 4px;border-top-left-radius:4px;}
+.corner-tr{top:-3px;right:-3px;border-width:4px 4px 0 0;border-top-right-radius:4px;}
+.corner-bl{bottom:-3px;left:-3px;border-width:0 0 4px 4px;border-bottom-left-radius:4px;}
+.corner-br{bottom:-3px;right:-3px;border-width:0 4px 4px 0;border-bottom-right-radius:4px;}
+.corner-dot{position:absolute;width:6px;height:6px;background:#0d9488;transform:rotate(45deg);z-index:56;}
+.dot-tl{top:4px;left:4px;}
+.dot-tr{top:4px;right:4px;}
+.dot-bl{bottom:4px;left:4px;}
+.dot-br{bottom:4px;right:4px;}
+.hd-hospital-title{font-size:21px;font-weight:900;color:#0f4c45;letter-spacing:0.02em;text-transform:uppercase;line-height:1.1;text-shadow:1px 2px 0px #ffffff,2px 3px 5px rgba(15,118,110,0.32);white-space:nowrap;}
+.direct-input{border:none;border-bottom:1.5px dashed #94a3b8;background:transparent;padding:1.5px 3px;outline:none;transition:all 0.2s;font-size:inherit;font-weight:inherit;font-family:inherit;width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;}
+.direct-input:focus{border-bottom:2px solid #0d9488;background:#f0fdfa;}
+.print-hidden{display:block;}
 
-.investigation-table { width: 100%; border-collapse: collapse; margin-top: 2px; margin-bottom: 6px; font-size: 0.72rem; z-index: 10; }
-.investigation-table th { background-color: #1e3a8a; color: white; font-weight: 700; text-transform: uppercase; padding: 4px; border: 1.5px solid #1e3a8a; font-size: 0.7rem; }
-.investigation-table td { padding: 4px 6px; border: 1px solid #cbd5e1; font-weight: 700; color: #1e293b; }
-.investigation-table input { width: 100%; border: none; outline: none; background: transparent; font-weight: 800; color: #b91c1c; font-family: inherit; font-size: 0.72rem; }
-.investigation-table input::placeholder { color: #94a3b8; font-weight: 500; font-style: italic; }
+/* CM007 - Stylish 80mm Thermal Receipt Card And Today All Bills Table Styles */
+.thermal-80mm-card{width:80mm;max-width:95vw;background:#ffffff;border:1.5px solid #cbd5e1;border-top:4px solid #0f766e;border-radius:10px;padding:12px 9px;margin:0 auto;box-shadow:0 8px 24px rgba(15,118,110,0.12);color:#000000;text-align:center;}
+.t-input-inline{border:none;border-bottom:1px dashed #64748b;background:transparent;font-weight:800;color:#000000;outline:none;padding:0 2px;font-size:9.5px;}
+.t-input-inline:focus{border-bottom:1.5px solid #0f766e;background:#f0fdfa;}
+.shift-card{background:#ffffff;border:1.5px solid #ccfbf1;border-radius:10px;box-shadow:0 4px 14px rgba(15,118,110,0.08);overflow:hidden;}
+.shift-header-morn{background:linear-gradient(90deg,#0f766e 0%,#0d9488 100%);color:#ffffff;}
+.shift-header-eve{background:linear-gradient(90deg,#115e59 0%,#134e4a 100%);color:#ffffff;}
+.bills-tbl th{padding:6px 8px;background:#f0fdfa;color:#115e59;font-size:9.5px;font-weight:900;text-transform:uppercase;border-bottom:1.5px solid #99f6e4;white-space:nowrap;}
+.bills-tbl td{padding:6px 8px;font-size:10.5px;font-weight:700;color:#0f172a;border-bottom:1px solid #f1f5f9;white-space:nowrap;}
+datalist{display:none;}
 
-.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 100000; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
-.modal-content { background: #ffffff; padding: 24px; border-radius: 12px; text-align: center; min-width: 320px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border: 1px solid #e2e8f0; }
-body:not(.authenticated) > section, body:not(.authenticated) > main, body:not(.authenticated) > #toastNotification, body:not(.authenticated) > .modal-overlay { display: none !important; }
-body.authenticated > #loginContainer { display: none !important; }
-
-@media print { 
-    .print-hidden { display: none !important; } 
-    @page { size: A4 portrait; margin: 0 !important; } 
-    html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; } 
-    
-    .a4-page { width: 210mm !important; min-height: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; overflow: visible !important; box-sizing: border-box !important; } 
-    
-    /* Fixed repeating border */
-    .page-border { position: fixed !important; top: 6mm; left: 6mm; right: 6mm; bottom: 6mm; border: 1.5px solid #115e59 !important; display: block !important; z-index: 9999 !important; pointer-events: none; } 
-    
-    .print-layout-table { width: 100%; border-collapse: collapse; z-index: 20; position: relative; } 
-    .test-card { page-break-inside: avoid; break-inside: avoid; } 
-    .direct-input { border-bottom: none !important; background: transparent !important; } 
-    .row-unchecked-print { display: none !important; } 
-    
-    .receipt-slip-segment { width: 202mm !important; height: 124mm !important; min-height: 124mm !important; max-height: 124mm !important; border: 2.5px solid #1e3a8a !important; box-shadow: none !important; margin: 4mm auto !important; padding: 4mm 6mm !important; box-sizing: border-box !important; } 
-    
-    .calendar-icon-btn, .date-picker-hidden, .gender-select, .referred-select, #referredCustomWrapper, #p_referredBySelect, #p_refCustomWrapper { display: none !important; } 
-    .gender-print-text, .referred-print-text, #p_refPrintText { display: inline-block !important; } 
-    .investigation-table td { border-color: #64748b !important; } 
-    .empty-row { display: none !important; } 
-    
-    body > section, body > header, body > #loginContainer { display: none !important; } 
-    body.print-bill-mode > #reportViewWrapper { display: none !important; } 
-    body.print-bill-mode > #billingViewWrapper { display: flex !important; margin: 0 !important; padding: 0 !important; } 
-    body:not(.print-bill-mode) > #billingViewWrapper { display: none !important; } 
-    body:not(.print-bill-mode) > #reportViewWrapper { display: flex !important; } 
-}
+/* CM008 - Print Media Queries For A4 Lab Report And 80mm Thermal Bill Receipt */
+@media print{.print-hidden{display:none !important;}html,body{background:#ffffff !important;margin:0 !important;padding:0 !important;height:auto !important;overflow:visible !important;}body:not(.print-bill-mode){width:210mm !important;}body:not(.print-bill-mode) #reportViewWrapper{display:block !important;padding:0 !important;margin:0 !important;width:210mm !important;overflow:visible !important;background:#ffffff !important;}body:not(.print-bill-mode) #extraPagesContainer{display:block !important;width:210mm !important;margin:0 !important;padding:0 !important;}body:not(.print-bill-mode) .a4-page{width:210mm !important;min-width:210mm !important;height:297mm !important;min-height:297mm !important;max-height:297mm !important;margin:0 !important;padding:7mm !important;border:none !important;box-shadow:none !important;overflow:hidden !important;box-sizing:border-box !important;page-break-after:always !important;break-after:page !important;page-break-inside:avoid !important;break-inside:avoid !important;}body:not(.print-bill-mode) .a4-page.last-print-page{page-break-after:auto !important;break-after:auto !important;}.page-border{position:absolute !important;top:5mm !important;left:5mm !important;right:5mm !important;bottom:5mm !important;border:2px solid #0f766e !important;outline:1px solid #115e59 !important;outline-offset:-4px !important;display:block !important;z-index:9999 !important;pointer-events:none !important;}.test-card{page-break-inside:avoid;break-inside:avoid;}.direct-input{border-bottom:none !important;background:transparent !important;}.row-unchecked-print{display:none !important;}#p_referredBySelect,#p_refCustomWrapper,#p_datePickerBtn,#p_timeRefreshBtn{display:none !important;}#p_refPrintText{display:inline-block !important;}body>section,body>#loginContainer,body>#confirmModal,body>#saveConfirmModal,body>#printWarningPopup,body>#billSuccessPopup,body>#billErrorPopup,body>#testDetailsModal,body>#toastNotification{display:none !important;}body.print-bill-mode{width:80mm !important;margin:0 auto !important;}body.print-bill-mode>#reportViewWrapper,body.print-bill-mode #todayAllBillsSection,body.print-bill-mode .no-print-bill{display:none !important;}body.print-bill-mode>#billingViewWrapper{display:block !important;padding:0 !important;margin:0 auto !important;width:80mm !important;}body.print-bill-mode .thermal-80mm-card{width:80mm !important;max-width:80mm !important;border:none !important;box-shadow:none !important;padding:2.5mm 2mm !important;margin:0 auto !important;}body.print-bill-mode .t-input-inline{border-bottom:none !important;}}
 </style>
 </head>
 <body class="print:bg-white print:text-black">
 
-<div id="loginContainer" class="flex-1 flex flex-col items-center justify-center min-h-screen z-50 fixed inset-0 bg-white/95 backdrop-blur-md">
-<div class="bg-white p-6 rounded-xl shadow-2xl max-w-[300px] w-full mx-4 border border-teal-100 border-t-4 border-t-teal-600">
-<div class="text-center mb-5"><img src="https://sanjeeva-hspl.github.io/SM-IMG/02-SMH-HOSPITAL%20LOGO.png" class="h-16 mx-auto mb-2 object-contain" alt="Logo" onerror="this.style.display='none'"><h2 class="text-sm font-extrabold text-teal-900 uppercase tracking-widest mt-2">Laboratory Staff Login</h2></div>
-<div class="space-y-4">
-<div class="relative"><i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i><input type="text" id="loginUsername" class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 font-bold text-xs bg-slate-50 uppercase" placeholder="Username" oninput="this.value=this.value.toUpperCase()"></div>
-<div class="relative"><i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i><input type="password" id="loginPassword" class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 font-bold text-xs bg-slate-50 uppercase" placeholder="Password" oninput="this.value=this.value.toUpperCase()"></div>
-<div id="loginError" class="text-rose-500 text-[10px] font-bold hidden text-center bg-rose-50 py-1.5 rounded border border-rose-100"><i class="fa-solid fa-circle-xmark"></i> Invalid credentials!</div>
-<button id="loginBtn" onclick="attemptLogin()" class="w-full py-2 px-4 bg-teal-600 hover:bg-teal-700 text-white font-extrabold rounded shadow-md transition-all text-xs uppercase tracking-wider mt-1"><i class="fa-solid fa-right-to-bracket mr-1"></i> ACCESS SYSTEM</button>
+<!-- CM009 - Section 1: Staff Login Overlay -->
+<div id="loginContainer">
+<div class="bg-white p-5 rounded-2xl shadow-2xl max-w-[305px] w-full mx-auto border border-teal-200 border-t-4 border-t-teal-700">
+<div class="text-center mb-3.5">
+<img id="loginLogoImg" src="https://pub-78048a60f0da4f3ea04ceaf5cc1d2002.r2.dev/sanjeva-hospital-fevicon-icon.png" class="h-20 w-20 mx-auto mb-2 object-contain drop-shadow-md" alt="Sanjeeva Hospital Logo">
+<h2 id="loginHospitalTitle" class="text-[14px] font-black text-teal-900 uppercase tracking-wide login-title-shadow leading-snug">SANJEEVA MULTISPECIALITY HOSPITAL</h2>
+<div class="stylish-hr"></div>
+<div class="inline-block bg-gradient-to-r from-teal-800 via-teal-700 to-teal-800 text-white text-[10px] font-black uppercase tracking-[0.16em] px-4 py-1 rounded shadow-md border border-teal-600">LABORATORY SYSTEM</div>
+</div>
+<div class="space-y-3">
+<div>
+<label for="loginUsername" class="block text-[10.5px] font-black text-teal-950 uppercase mb-1 hd-label-text">Username</label>
+<div class="relative"><i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-teal-700 text-xs icon-hd-shadow"></i><input type="text" id="loginUsername" class="w-full pl-8 pr-2.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-500/30 font-extrabold text-xs bg-slate-50 uppercase shadow-inner" placeholder="Enter Username" oninput="handleUsernameInput(this)"></div>
+</div>
+<div>
+<label for="loginPassword" class="block text-[10.5px] font-black text-teal-950 uppercase mb-1 hd-label-text">Password</label>
+<div class="relative"><i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-teal-700 text-xs icon-hd-shadow"></i><input type="password" id="loginPassword" class="w-full pl-8 pr-2.5 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-500/30 font-extrabold text-xs bg-slate-50 shadow-inner" placeholder="Enter Password"></div>
+</div>
+<div class="flex items-center space-x-2 pt-0.5">
+<input type="checkbox" id="rememberMeCheck" class="w-4 h-4 accent-teal-700 cursor-pointer rounded">
+<label for="rememberMeCheck" class="text-[11px] font-black text-teal-950 uppercase cursor-pointer select-none">Remember Me</label>
+</div>
+<div id="loginError" class="text-rose-600 text-[11px] font-extrabold hidden text-center bg-rose-50 py-1.5 rounded-lg border border-rose-200"><i class="fa-solid fa-circle-xmark mr-1 icon-hd-shadow"></i> Invalid credentials!</div>
+<button id="loginBtn" onclick="attemptLogin()" class="w-full py-2 px-3 bg-gradient-to-r from-teal-700 to-teal-900 hover:from-teal-800 hover:to-teal-950 text-white font-black rounded-lg shadow-lg transition-all text-[11px] uppercase tracking-widest mt-1"><i class="fa-solid fa-right-to-bracket mr-1.5 icon-hd-shadow"></i> ACCESS SYSTEM</button>
 </div>
 </div>
 </div>
 
-<section class="bg-gradient-to-r from-teal-700 to-teal-900 border-b border-teal-800 px-2 py-0.5 print-hidden w-full shadow-md z-40 relative">
-<div class="w-full mx-auto flex flex-col gap-0.5">
-<div class="flex flex-wrap items-center justify-between gap-1 w-full">
-<h2 class="text-[11px] font-extrabold text-teal-100 uppercase tracking-widest flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-microscope text-sm"></i><span>Lab Profiles</span></h2>
+<!-- CM010 - Section 2: Compact Top Control Header Bar And 15 Lab Profiles Grid -->
+<section class="bg-gradient-to-r from-teal-800 via-teal-900 to-teal-950 border-b-2 border-teal-700 px-3 py-1.5 print-hidden w-full shadow-lg z-40 relative">
+<div class="w-full mx-auto flex flex-col gap-1.5">
+<div class="flex flex-wrap items-center justify-between gap-1.5 w-full">
+<div class="flex items-center gap-2">
+<h2 class="text-xs font-black text-teal-50 uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-microscope text-sm text-teal-300 icon-hd-shadow"></i><span>SMH ALG - Lab</span></h2>
+<span id="liveIstClock" class="text-[9.5px] font-extrabold text-teal-200 bg-teal-950/70 px-2 py-0.5 rounded border border-teal-700/70"></span>
+</div>
 <div class="flex flex-wrap items-center gap-1 ml-auto">
-<div class="flex items-center gap-0.5 bg-teal-950/40 p-0.5 rounded border border-teal-700 shadow-inner">
-<div class="relative flex items-center"><i class="fa-solid fa-id-card absolute left-1.5 text-teal-600/70 text-[9px] z-10"></i><input type="text" id="ppIdInput" placeholder="PP ID..." class="input-3d w-20 pl-5 uppercase relative z-0" oninput="this.value=this.value.toUpperCase()"></div>
-<div class="relative flex items-center"><i class="fa-solid fa-mobile-screen absolute left-1.5 text-teal-600/70 text-[9px] z-10"></i><input type="tel" id="mobileInput" placeholder="Mobile Number..." class="input-3d w-[110px] pl-4 relative z-0"></div>
-<button id="globalVerifyBtn" onclick="performSearch_9281()" class="btn-3d btn-indigo"><i class="fa-solid fa-check" id="globalVerifyIcon"></i> VERIFY</button>
+<div id="topSearchControls" class="flex items-center gap-1">
+<div class="relative flex items-center"><i class="fa-solid fa-id-card absolute left-2 text-teal-700 text-[9.5px] z-10"></i><input type="text" id="ppIdInput" placeholder="Patient ID" class="input-3d w-24 pl-6 uppercase relative z-0" oninput="this.value=this.value.replace(/[^a-zA-Z0-9]/g,'').toUpperCase()"></div>
+<div class="relative flex items-center"><i class="fa-solid fa-mobile-screen absolute left-2 text-teal-700 text-[9.5px] z-10"></i><input type="tel" id="mobileInput" maxlength="10" placeholder="10-Digit Mobile" class="input-3d w-32 pl-5 relative z-0" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
+<button type="button" id="globalVerifyBtn" onclick="performDatabaseVerify()" class="btn-3d btn-indigo"><i class="fa-solid fa-check icon-hd-shadow" id="globalVerifyIcon"></i><span>VERIFY</span></button>
 </div>
-<div class="w-px h-4 bg-teal-700 mx-0.5 hidden sm:block"></div>
-<button id="toggleViewBtn" onclick="toggleMainView()" class="btn-3d btn-teal"><i class="fa-solid fa-receipt"></i><span id="toggleViewText">Laboratory Bill</span></button>
-<button onclick="triggerResetConfirm()" class="btn-3d btn-rose"><i class="fa-solid fa-rotate-left"></i><span>Reset</span></button>
-<!-- Hidden by default in Lab Report mode per request -->
-<button id="commitBtn_9381" onclick="handleSaveOrUpdate_7182()" class="btn-3d btn-emerald hidden"><i class="fa-solid fa-cloud-arrow-up" id="saveIcon"></i><span id="btnText_992">Save</span></button>
-<button id="reportPrintBtn" onclick="triggerReportPrint()" class="btn-3d btn-blue"><i class="fa-solid fa-print"></i><span>Print</span></button>
-<button id="billPrintBtn" onclick="handleBillPrintClick()" class="btn-3d btn-blue hidden opacity-50"><i class="fa-solid fa-print"></i><span>Print</span></button>
+<button type="button" id="toggleViewBtn" onclick="toggleMainView()" class="btn-3d btn-teal"><i class="fa-solid fa-receipt icon-hd-shadow"></i><span id="toggleViewText">Bill</span></button>
+<button type="button" id="commitBtn_9381" onclick="openSaveConfirmModal()" class="btn-3d btn-emerald hidden"><i class="fa-solid fa-cloud-arrow-up icon-hd-shadow" id="saveIcon"></i><span id="btnText_992">Save</span></button>
+<button type="button" onclick="triggerResetConfirm()" class="btn-3d btn-rose"><i class="fa-solid fa-rotate-left icon-hd-shadow"></i><span>Reset</span></button>
+<button type="button" id="reportPrintBtn" onclick="triggerReportPrint()" class="btn-3d btn-blue"><i class="fa-solid fa-print icon-hd-shadow"></i><span>Print</span></button>
+<button type="button" id="billPrintBtn" onclick="handleBillPrintClick()" class="btn-3d btn-blue hidden"><i class="fa-solid fa-print icon-hd-shadow"></i><span>Print</span></button>
+<button type="button" onclick="executeLogout()" title="Logout" class="btn-3d btn-amber px-2"><i class="fa-solid fa-power-off icon-hd-shadow"></i></button>
 </div>
 </div>
-<div id="selectionGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 lg:grid-cols-10 gap-0.5 w-full bg-teal-950/30 p-0.5 rounded border border-teal-800 transition-all duration-300 transform origin-top"></div>
+<div id="selectionGrid" class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-8 lg:grid-cols-8 gap-1 w-full bg-teal-950/50 p-1 rounded-lg border border-teal-800"></div>
 </div>
 </section>
 
-<div id="toastNotification" class="fixed bottom-4 right-4 z-50 shadow-xl rounded p-2.5 border bg-white border-teal-500 hidden items-center space-x-2 print-hidden"><i class="fa-solid fa-circle-check text-teal-600"></i><span id="toastText" class="text-[11px] font-extrabold text-slate-800 uppercase tracking-wide"></span></div>
+<!-- CM011 - Section 3: Toast Notification Boxless Popups And Modals -->
+<div id="toastNotification" class="fixed bottom-4 right-4 z-50 shadow-xl rounded-lg p-2 border bg-white border-teal-600 hidden items-center space-x-2 print-hidden"><i class="fa-solid fa-circle-check text-teal-600 text-xs"></i><span id="toastText" class="text-[10px] font-extrabold text-slate-800 uppercase tracking-wide"></span></div>
+
 <div id="confirmModal" class="modal-overlay print-hidden">
-<div class="modal-content border-t-4 border-rose-500">
-<i class="fa-solid fa-triangle-exclamation text-4xl text-rose-500 mb-2"></i><h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Confirm Reset</h3><p class="text-[11px] text-slate-500 mt-1 font-bold">This will permanently clear all patient details and active tests.</p>
-<div class="mt-4 flex justify-center space-x-3"><button onclick="dismissResetConfirm()" class="btn-3d bg-slate-500 border-slate-600">Cancel</button><button onClick="executeReset()" class="btn-3d btn-rose">Yes, Reset All</button></div>
+<div class="boxless-popup-card">
+<i class="fa-solid fa-triangle-exclamation text-2xl text-rose-600 mb-1.5"></i>
+<h3 class="text-xs font-black text-slate-900 uppercase tracking-wider">Confirm Reset</h3>
+<p class="text-[10px] text-slate-600 mt-1 font-bold">Clear all patient details, lab tests, and bill rows?</p>
+<div class="mt-3.5 flex justify-center space-x-2"><button type="button" onclick="dismissResetConfirm()" class="btn-3d bg-slate-600 border-slate-700">Cancel</button><button type="button" onclick="executeReset()" class="btn-3d btn-rose">Yes, Reset</button></div>
 </div>
 </div>
 
-<main id="reportViewWrapper" class="w-full flex justify-center items-start overflow-visible p-1 md:p-2">
-<div id="printSheet" class="a4-page">
-<div class="page-border"></div>
-<table class="print-layout-table w-full relative z-20">
+<div id="saveConfirmModal" class="modal-overlay print-hidden">
+<div class="boxless-popup-card">
+<i class="fa-solid fa-floppy-disk text-2xl text-emerald-600 mb-1.5"></i>
+<h3 class="text-xs font-black text-slate-900 uppercase tracking-wider">Confirm Save</h3>
+<p class="text-[10.5px] text-slate-700 mt-1 font-bold">Are you sure want to save this bill?</p>
+<div class="mt-3.5 flex justify-center space-x-2"><button type="button" onclick="closeSaveConfirmModal()" class="btn-3d bg-slate-600 border-slate-700">Cancel</button><button type="button" onclick="confirmAndSaveBill()" class="btn-3d btn-emerald">Yes, Save</button></div>
+</div>
+</div>
+
+<div id="billSuccessPopup" class="modal-overlay print-hidden">
+<div class="boxless-popup-card">
+<i class="fa-solid fa-circle-check text-2xl text-emerald-500 mb-1.5"></i>
+<h2 class="text-xs font-black text-slate-900 uppercase tracking-wider">SUCCESS</h2>
+<p id="billSuccessText" class="text-slate-700 text-[10px] font-bold mt-1"></p>
+<button type="button" class="btn-3d btn-emerald mt-3 mx-auto" onclick="closeBillSuccessPopup()">OK</button>
+</div>
+</div>
+
+<div id="billErrorPopup" class="modal-overlay print-hidden">
+<div class="boxless-popup-card">
+<i class="fa-solid fa-circle-exclamation text-2xl text-rose-500 mb-1.5"></i>
+<h2 class="text-xs font-black text-slate-900 uppercase tracking-wider">VALIDATION ERROR</h2>
+<p id="billErrorText" class="text-slate-700 text-[10px] font-bold mt-1"></p>
+<button type="button" class="btn-3d btn-rose mt-3 mx-auto" onclick="closeBillErrorPopup()">OK</button>
+</div>
+</div>
+
+<div id="printWarningPopup" class="modal-overlay print-hidden">
+<div class="boxless-popup-card">
+<i class="fa-solid fa-triangle-exclamation text-2xl text-amber-500 mb-1.5"></i>
+<p class="text-slate-900 text-[10.5px] font-extrabold mt-0.5">First save the bill then take the print</p>
+<button type="button" class="btn-3d btn-amber mt-3 mx-auto" onclick="document.getElementById('printWarningPopup').classList.remove('active')">OK</button>
+</div>
+</div>
+
+<div id="testDetailsModal" class="modal-overlay print-hidden" onclick="if(event.target===this)this.classList.remove('active')">
+<div class="modal-content max-w-[360px] w-full">
+<div class="flex items-center justify-between border-b border-teal-100 pb-2 mb-2">
+<div class="text-left">
+<div class="text-[11px] font-black text-teal-900 uppercase" id="tdModalPatient">Patient Tests</div>
+<div class="text-[9.5px] font-bold text-slate-500" id="tdModalMeta"></div>
+</div>
+<button type="button" onclick="document.getElementById('testDetailsModal').classList.remove('active')" class="text-slate-400 hover:text-rose-600"><i class="fa-solid fa-xmark text-sm"></i></button>
+</div>
+<div id="tdModalList" class="divide-y divide-slate-100 text-left text-[10.5px] max-h-60 overflow-y-auto"></div>
+<div class="border-t border-teal-100 pt-2 mt-2 flex justify-between items-center text-[11px] font-black text-teal-950">
+<span>TOTAL AMOUNT</span>
+<span id="tdModalTotal" class="text-rose-600">₹ 0.00</span>
+</div>
+</div>
+</div>
+
+<!-- CM012 - Section 4: A4 Lab Report Multi-Page Canvas -->
+<main id="reportViewWrapper" class="w-full flex flex-col items-start sm:items-center justify-start overflow-x-auto p-1.5 md:p-3 gap-4 bg-white">
+<div id="printSheetPage1" class="a4-page last-print-page">
+<div class="page-border">
+<div class="corner-ornament corner-tl"></div><div class="corner-dot dot-tl"></div>
+<div class="corner-ornament corner-tr"></div><div class="corner-dot dot-tr"></div>
+<div class="corner-ornament corner-bl"></div><div class="corner-dot dot-bl"></div>
+<div class="corner-ornament corner-br"></div><div class="corner-dot dot-br"></div>
+</div>
+<div class="w-full relative z-20 px-3 pt-2">
+<div class="flex items-center justify-between gap-3 border-b-[3px] border-teal-800 pb-2.5 mb-2.5">
+<div class="flex items-center gap-3">
+<img id="reportHeaderLogo" src="https://pub-78048a60f0da4f3ea04ceaf5cc1d2002.r2.dev/sanjeva-hospital-fevicon-icon.png" alt="Sanjeeva Hospital Logo" class="w-[23.5mm] h-[23.5mm] object-contain shrink-0 drop-shadow-sm">
+<div class="flex flex-col justify-center items-start">
+<h1 id="reportHospitalName" class="hd-hospital-title mb-1">SANJEEVA MULTISPECIALITY HOSPITAL</h1>
+<p class="text-[11px] font-extrabold text-emerald-800 tracking-wider uppercase mb-1.5 leading-snug">Health Care With Ethics - Diagnostic Laboratory Division</p>
+<div class="inline-block bg-transparent text-black text-[11.5px] font-black tracking-[0.16em] uppercase px-3.5 py-0.5 rounded border-2 border-black">ARJUN DIAGNOSTIC SERVICES</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center text-right shrink-0">
+<div class="flex items-center justify-end gap-1.5 text-[13.5px] font-black text-teal-950"><span id="headerPhoneText">9100349825</span><i class="fa-solid fa-phone-volume text-teal-700 text-xs icon-hd-shadow"></i></div>
+<div class="flex items-center justify-end gap-1.5 text-[10.5px] font-extrabold text-teal-800 mt-1"><span id="headerWebsiteText">www.sanjeevahospital.in</span><i class="fa-solid fa-globe text-teal-700 text-xs icon-hd-shadow"></i></div>
+</div>
+</div>
+<div class="bg-slate-50 border-2 border-teal-800/30 rounded-lg p-2 mb-2.5 grid grid-cols-12 gap-x-2 gap-y-1.5 text-[11.5px] font-extrabold relative z-20 shadow-sm">
+<div class="col-span-6 flex items-center space-x-1.5"><span class="text-teal-900 font-black uppercase tracking-wider text-[10px] w-28 shrink-0 flex items-center gap-1.5"><i class="fa-solid fa-user-injured text-teal-700 text-xs w-4 text-center icon-hd-shadow"></i><span>Patient Name:</span></span><input type="text" id="p_name" oninput="handlePatientNameInput(this)" class="direct-input text-slate-950 font-black text-[12px]"></div>
+<div class="col-span-3 flex items-center space-x-1"><span class="text-teal-900 font-black uppercase tracking-wider text-[10px] w-12 shrink-0 flex items-center gap-1"><i class="fa-solid fa-hourglass-half text-teal-700 text-xs w-3.5 text-center icon-hd-shadow"></i><span>Age:</span></span><input type="text" id="p_age" oninput="updatePatientField('age', this.value)" class="direct-input text-slate-950 font-black text-[12px] w-full"></div>
+<div class="col-span-3 flex items-center space-x-1"><span class="text-teal-900 font-black uppercase tracking-wider text-[10px] w-16 shrink-0 flex items-center gap-1"><i class="fa-solid fa-venus-mars text-teal-700 text-xs w-3.5 text-center icon-hd-shadow"></i><span>Gender:</span></span><select id="p_gender" onchange="updatePatientField('gender', this.value)" class="direct-input text-slate-950 font-black text-[11.5px] w-full cursor-pointer"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+<div class="col-span-6 flex items-center space-x-1.5"><span class="text-teal-900 font-black uppercase tracking-wider text-[10px] w-28 shrink-0 flex items-center gap-1.5"><i class="fa-solid fa-user-doctor text-teal-700 text-xs w-4 text-center icon-hd-shadow"></i><span>Referred By:</span></span><select id="p_referredBySelect" class="direct-input text-slate-950 font-black w-full cursor-pointer text-[10.5px]" onchange="handleReportRefChange()"><option value="DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.">DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.</option><option value="DR. E. SUJATHA ANJANEYULU M.B.B.S., M.S. (OBG)">DR. E. SUJATHA ANJANEYULU M.B.B.S., M.S. (OBG)</option><option value="DR. A. CHANDRASEKHAR REDDY M.S. (ENT)">DR. A. CHANDRASEKHAR REDDY M.S. (ENT)</option><option value="DR. CHANTI BABU M.S. (ORTHO)">DR. CHANTI BABU M.S. (ORTHO)</option><option value="CUSTOM">Others (Doctor Name & Education)</option></select><div id="p_refCustomWrapper" class="hidden flex-grow items-center gap-1.5 w-full relative"><input type="text" id="p_refCustomDocName" class="direct-input text-slate-950 font-black w-1/2 text-[10.5px]" placeholder="Doctor Name" oninput="handleCustomDoctorInput()"><input type="text" id="p_refCustomDocSpec" class="direct-input text-teal-800 font-black w-1/2 pr-5 text-[10.5px]" placeholder="MBBS" oninput="handleCustomDoctorInput()"><i class="fa-solid fa-rotate-left text-slate-500 hover:text-rose-600 cursor-pointer text-xs absolute right-0.5" onclick="revertReportRef()" title="Back to Doctors List"></i></div><span id="p_refPrintText" class="hidden text-slate-950 font-black w-full text-[10.5px]"></span></div>
+<div class="col-span-3 flex items-center space-x-1 relative"><span class="text-teal-900 font-black uppercase tracking-wider text-[9.5px] shrink-0 flex items-center gap-1"><i class="fa-solid fa-calendar-days text-teal-700 text-[10.5px] icon-hd-shadow"></i><span>Date:</span></span><input type="text" id="p_date" oninput="updatePatientField('date', this.value)" class="direct-input text-slate-950 font-black w-full text-[10.5px]"><label id="p_datePickerBtn" class="cursor-pointer text-teal-700 hover:text-teal-950 print-hidden"><i class="fa-regular fa-calendar-check text-[11px] icon-hd-shadow"></i><input type="date" id="p_dateNative" onchange="handleReportDateSelect(this.value)" class="sr-only"></label></div>
+<div class="col-span-3 flex items-center space-x-1 relative"><span class="text-teal-900 font-black uppercase tracking-wider text-[9.5px] shrink-0 flex items-center gap-1"><i class="fa-solid fa-stopwatch text-teal-700 text-[11px] icon-hd-shadow"></i><span>Time:</span></span><input type="text" id="p_time" oninput="updatePatientField('time', this.value)" class="direct-input text-slate-950 font-black w-full text-[10.5px]"><button type="button" id="p_timeRefreshBtn" onclick="refreshCurrentIstTime()" class="text-teal-700 hover:text-teal-950 print-hidden" title="Set Current IST Time"><i class="fa-solid fa-arrows-rotate text-[11px] icon-hd-shadow"></i></button></div>
+</div>
+<div class="relative z-20 min-h-[175mm]">
+<div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.06] select-none z-10"><img id="reportWatermarkLogo" src="https://pub-78048a60f0da4f3ea04ceaf5cc1d2002.r2.dev/sanjeva-hospital-fevicon-icon.png" alt="Watermark Logo" class="w-[120mm] h-[120mm] object-contain"></div>
+<div id="selectedTestsGrid" class="space-y-2 relative z-20"></div>
+<div id="emptyStatePlaceholder" class="text-center py-20 border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center hidden relative z-20 bg-white/60"><i class="fa-solid fa-file-medical text-teal-400 text-5xl mb-3 icon-hd-shadow"></i><h4 class="text-sm font-black text-slate-600 uppercase tracking-widest">A4 Lab Report Canvas Empty</h4><p class="text-xs text-slate-500 mt-1 max-w-[340px] font-bold">Select any of the 14 lab profiles or click 15. + Add Custom Profile from the top bar to populate this report.</p></div>
+</div>
+</div>
+<div class="w-full relative z-20 px-3 pb-2">
+<div class="border-t-[2.5px] border-teal-800 pt-1.5 text-center">
+<p class="text-[10.5px] font-black text-slate-900 tracking-wide flex items-center justify-center gap-1.5"><i class="fa-solid fa-location-dot text-teal-700 icon-hd-shadow"></i><span id="footerAddressText">D.No: 1-7-26, Peddanna Street, Allagadda, Nandyala Dist - 518543</span></p>
+<div class="flex justify-center items-center gap-6 text-[10px] font-extrabold text-teal-950 mt-0.5">
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-phone-volume text-teal-700 icon-hd-shadow"></i><span id="footerPhoneText">Call: 9100349825</span></span>
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-envelope text-teal-700 icon-hd-shadow"></i><span id="footerEmailText">contact.sanjeevahospital@gmail.com</span></span>
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-globe text-teal-700 icon-hd-shadow"></i><span id="footerWebsiteText">www.sanjeevahospital.in</span></span>
+</div>
+</div>
+</div>
+</div>
+<div id="extraPagesContainer" class="w-full flex flex-col items-start sm:items-center gap-4"></div>
+</main>
+
+<!-- CM013 - Section 5: Stylish 80mm Live Receipt Preview And Today All Bills (Morning & Evening Shifts) -->
+<main id="billingViewWrapper" class="w-full flex-col items-center justify-start p-2 md:p-4 gap-4 hidden bg-slate-50">
+
+<!-- CM013A - Stylish 80mm Thermal Receipt Preview & Print Area -->
+<div class="thermal-80mm-card" id="thermal80mmCard">
+<div style="font-size:13.5px; font-weight:900; text-transform:uppercase; line-height:1.15; color:#000000; letter-spacing:0.2px;">SANJEEVA MULTISPECIALITY HOSPITAL</div>
+<div style="font-size:10.5px; font-weight:800; text-transform:uppercase; margin-top:2px; padding-bottom:5px; border-bottom:1.5px dashed #000000; color:#000000;">ALLAGADDA</div>
+
+<div style="font-size:9.5px; font-weight:800; margin:6px 0; line-height:1.55; color:#000000;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:2px;">
+<span>ID: <input type="text" id="t80_pid" value="NEW" oninput="sync80mmToStorage()" class="t-input-inline w-14 uppercase text-left font-black"></span>
+<span>Date: <input type="text" id="t80_date" oninput="sync80mmToStorage()" class="t-input-inline w-[66px] text-right"> <input type="text" id="t80_time" oninput="sync80mmToStorage()" class="t-input-inline w-12 text-right"></span>
+</div>
+<div style="margin-top:2px; text-align:left; padding-left:2px;">
+<span>Patient Name: </span><input type="text" id="t80_name" oninput="this.value=toTitleCaseWords(this.value);sync80mmToStorage()" class="t-input-inline w-40 text-left font-black">
+</div>
+<div style="margin-top:2px; display:flex; justify-content:space-between; align-items:center; gap:2px;">
+<span>Age: <input type="text" id="t80_age" oninput="sync80mmToStorage()" class="t-input-inline w-8 text-center"></span>
+<span>Gender: <select id="t80_gender" onchange="sync80mmToStorage()" class="t-input-inline text-center cursor-pointer"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></span>
+<span>Mode: <select id="t80_payMode" onchange="sync80mmToStorage()" class="t-input-inline text-center font-black cursor-pointer"><option value="Cash">Cash</option><option value="Online">Online</option></select></span>
+</div>
+</div>
+
+<table style="width:100%; border-collapse:collapse; margin-top:4px; border-top:1.5px dashed #000000; border-bottom:1.5px dashed #000000; font-size:9.5px; color:#000000;">
 <thead>
-<!-- IMPORTANT Spacer: pushes the repeating header down so it never hits the fixed top border on page breaks -->
-<tr><td style="height: 12mm; padding: 0; border: none;"></td></tr>
 <tr>
-<td class="bg-white pb-2 px-6 relative z-30">
-<div class="flex justify-between items-center border-b-[2.5px] border-teal-800 pb-2 mb-3">
-<div class="flex items-center space-x-2">
-<img src="https://sanjeeva-hspl.github.io/SM-IMG/02-SMH-HOSPITAL%20LOGO.png" alt="Sanjeeva Hospital Logo" class="w-[20mm] h-[20mm] object-contain" onerror="this.style.display='none'">
-<div class="pt-0">
-<h1 class="text-[19px] font-extrabold text-teal-900 tracking-wider uppercase leading-none mb-1">Sanjeeva Multispeciality Hospital</h1>
-<p class="text-[10px] font-bold text-emerald-700 tracking-widest uppercase mb-0.5 leading-none">"Health Care with Ethics"</p>
-<p class="text-[8.5px] text-slate-600 max-w-[420px] leading-tight">Diagnostic Laboratory Division - Allagadda Clinical Services</p>
-</div>
-</div>
-<div class="text-right pl-4 mt-2">
-<span class="inline-block bg-teal-800 text-white text-[7.5px] font-bold px-2 py-0.5 rounded uppercase tracking-wider mb-1">Diagnostic Lab Report</span>
-<div class="text-teal-900 font-extrabold text-[11px]">PH: +91 9100349825</div>
-<p class="text-[7.5px] text-slate-500">www.sanjeevahospital.in</p>
-</div>
-</div>
-</td>
+<th style="text-align:left; padding:4px 2px; border-bottom:1px solid #000000; font-weight:900;">DIAGNOSIS TESTS</th>
+<th style="text-align:right; padding:4px 2px; border-bottom:1px solid #000000; font-weight:900; width:66px;">AMOUNT</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td class="px-6 relative z-20">
-<div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.03] select-none z-10"><img src="https://sanjeeva-hspl.github.io/SM-IMG/02-SMH-HOSPITAL%20LOGO.png" alt="Emblem Watermark" class="w-[110mm] h-[110mm] object-contain" onerror="this.style.display='none'"></div>
-<div class="bg-slate-50 border border-slate-200 rounded p-2 mb-2 grid grid-cols-12 gap-x-3 gap-y-1 text-[11px] font-bold relative z-20">
-<div class="col-span-6 flex items-center space-x-1"><span class="text-slate-500 font-bold uppercase tracking-wider text-[9px] w-20">Patient Name:</span><input type="text" id="p_name" oninput="updatePatientField('name', this.value)" placeholder="Type Name here..." class="direct-input text-slate-900 font-extrabold"></div>
-<div class="col-span-3 flex items-center space-x-1"><span class="text-slate-500 font-bold uppercase tracking-wider text-[9px] w-12">Age/Sex:</span><input type="text" id="p_age" oninput="updatePatientField('age', this.value)" placeholder="Age..." class="direct-input text-slate-900 font-extrabold w-full"></div>
-<div class="col-span-3 flex items-center space-x-1"><select id="p_gender" onchange="updatePatientField('gender', this.value)" class="direct-input text-slate-900 font-extrabold w-full"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
-<div class="col-span-6 flex items-center space-x-1"><span class="text-slate-500 font-bold uppercase tracking-wider text-[9px] w-20 shrink-0">Referred By:</span><select id="p_referredBySelect" class="direct-input text-slate-900 font-extrabold w-full cursor-pointer" onchange="handleReportRefChange()"><option value="DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.">DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.</option><option value="DR. E SUJATHA ANJANEYULU M.B.B.S., M.S. (OBG)">DR. E SUJATHA ANJANEYULU M.B.B.S., M.S. (OBG)</option><option value="CUSTOM">OTHERS (TYPE DOCTOR NAME)</option></select><div id="p_refCustomWrapper" class="hidden flex-grow items-center w-full relative"><input type="text" id="p_referredByCustom" class="direct-input text-slate-900 font-extrabold w-full pr-4 text-rose-700" placeholder="Type doctor name..." oninput="updatePatientField('referredBy', this.value)"><i class="fa-solid fa-rotate-left text-slate-400 hover:text-rose-600 cursor-pointer text-[10px] absolute right-1" onclick="revertReportRef()" title="Reset to dropdown"></i></div><span id="p_refPrintText" class="hidden text-slate-900 font-extrabold w-full border-b-[1px] border-dashed border-cbd5e1"></span></div>
-<div class="col-span-3 flex items-center space-x-1"><span class="text-slate-500 font-bold uppercase tracking-wider text-[9px] w-12">PP ID:</span><input type="text" id="p_id" oninput="updatePatientField('patientId', this.value)" placeholder="ID..." class="direct-input text-slate-900 font-extrabold uppercase w-full"></div>
-<div class="col-span-3 flex items-center space-x-1"><span class="text-slate-500 font-bold uppercase tracking-wider text-[9px] w-12">Date:</span><input type="date" id="p_date" onchange="updatePatientField('date', this.value)" class="direct-input text-slate-900 font-extrabold w-full"></div>
-<div class="col-span-6 flex items-center space-x-1"></div>
-</div>
-<div id="selectedTestsGrid" class="space-y-2 relative z-20"></div>
-<div id="emptyStatePlaceholder" class="text-center py-20 border border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center hidden relative z-20 bg-white/50"><i class="fa-solid fa-file-medical text-teal-300 text-4xl mb-2"></i><h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-widest">A4 Document Canvas Empty</h4><p class="text-[10px] text-slate-400 mt-1 max-w-[280px] font-bold">Select lab profiles from the top navigation to populate this report.</p></div>
-</td>
-</tr>
-</tbody>
+<tbody id="t80_tbody"></tbody>
 <tfoot>
-<!-- IMPORTANT Spacer: pushes the repeating footer up so it never hits the fixed bottom border -->
-<tr><td style="height: 12mm; padding: 0; border: none;"></td></tr>
+<tr>
+<td style="text-align:left; padding:5px 2px; border-top:1px solid #000000; font-weight:900; font-size:10.5px;">TOTAL</td>
+<td id="t80_total" style="text-align:right; padding:5px 2px; border-top:1px solid #000000; font-weight:900; font-size:10.5px;">₹ 0.00</td>
+</tr>
 </tfoot>
 </table>
+<div style="font-size:10px; font-weight:900; text-transform:uppercase; margin-top:7px; letter-spacing:0.5px; color:#000000;">THANKS FOR VISITING</div>
 </div>
-</main>
 
-<datalist id="suggest_pos_neg"><option value="Negative"></option><option value="Positive"></option><option value="Nil"></option><option value="Trace"></option><option value="+"></option><option value="++"></option><option value="+++"></option></datalist>
-<datalist id="suggest_reactive"><option value="Non - Reactive"></option><option value="Reactive"></option></datalist>
-<datalist id="suggest_urine_alb"><option value="Nil"></option><option value="Trace"></option><option value="Normal"></option><option value="Present"></option></datalist>
-<datalist id="suggest_blood_grp"><option value="O Positive"></option><option value="O Negative"></option><option value="A Positive"></option><option value="B Positive"></option><option value="AB Positive"></option></datalist>
+<!-- CM014 - Today All Bills Section (Boxless Header, Timer Icons & High-Visibility Shift Amounts) -->
+<section id="todayAllBillsSection" class="max-w-[1460px] w-full mx-auto space-y-2.5 no-print-bill">
+<div class="px-1 py-1 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-lg bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center shadow-sm"><i class="fa-solid fa-file-invoice-dollar text-xs"></i></div>
+<h2 class="text-xs sm:text-sm font-black text-teal-950 uppercase tracking-wider">TODAY ALL BILLS</h2>
+<span id="billsDateBadge" class="px-2.5 py-0.5 rounded-full bg-teal-100/80 text-teal-950 font-black text-[10px]"></span>
+</div>
+<div class="flex items-center gap-2">
+<label class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[10px] font-black text-slate-700 cursor-pointer hover:border-teal-600 shadow-sm">
+<i class="fa-solid fa-calendar-days text-teal-700"></i>
+<span>Select Date:</span>
+<input type="date" id="billsFilterDatePicker" onchange="handleBillsDateFilterChange(this.value)" class="bg-transparent font-black text-teal-950 outline-none cursor-pointer text-[10px]">
+</label>
+<button type="button" onclick="fetchBillsForSelectedDate()" class="btn-3d btn-teal"><i class="fa-solid fa-arrows-rotate" id="billsRefreshIcon"></i><span>Refresh</span></button>
+</div>
+</div>
 
-<main id="billingViewWrapper" class="w-full flex justify-center items-start overflow-visible p-1 md:p-2 hidden">
-<div class="a4-page flex flex-col items-center pt-[15px]">
-<div class="receipt-slip-segment" id="receiptSegment">
-<img src="https://sanjeeva-hspl.github.io/SM-IMG/02-SMH-HOSPITAL%20LOGO.png" class="watermark-bg" alt="watermark" onerror="this.style.display='none'">
-<div class="slip-header">
-<div class="slip-title-container"><img src="https://sanjeeva-hspl.github.io/SM-IMG/02-SMH-HOSPITAL%20LOGO.png" class="slip-logo" id="headerLogo" alt="logo" onerror="this.style.display='none'"><h1 class="slip-hospital-name" id="clinicHeaderName">Sanjeeva Multispeciality Hospital</h1></div>
-<div class="text-right text-blue-900 font-bold text-[0.65rem]"><div><i class="fas fa-phone-alt"></i> +91 9100349825</div><div class="text-[0.55rem] mt-0.5 text-slate-500">www.sanjeevahospital.in</div></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
+
+<!-- Left Side: Morning Section (12:00 AM - 3:00 PM) -->
+<div class="shift-card flex flex-col">
+<div class="shift-header-morn px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-1.5">
+<i class="fa-solid fa-sun text-amber-300 text-xs"></i>
+<h3 class="text-[11.5px] font-black uppercase tracking-wider">MORNING SECTION</h3>
+<span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-amber-200 ml-0.5"><i class="fa-solid fa-stopwatch text-amber-300"></i>12:00 AM - 3:00 PM</span>
 </div>
-<div class="grid grid-cols-2 gap-y-1.5 border-b border-blue-900/10 pb-2 mb-1.5 z-10 text-[0.75rem] font-bold text-blue-900">
-<div class="flex items-center">PP ID :&nbsp;<span contenteditable="plaintext-only" id="billPpId_val" class="line-input w-24 text-left uppercase text-rose-600 font-extrabold" oninput="saveBillData()">NEW</span></div>
-<div class="flex items-center justify-end">Date :&nbsp;<div class="date-picker-wrapper"><span id="receiptDate_display" class="date-display-field"></span><i class="far fa-calendar-alt calendar-icon-btn"></i><input type="date" class="date-picker-hidden" onchange="handleDateSelection(this, 'receiptDate_display')"></div></div>
-<div class="flex items-center">Patient Name :&nbsp;<span contenteditable="plaintext-only" id="billPatientName" class="line-input flex-grow text-left text-slate-900" oninput="saveBillData()"></span></div>
-<div class="flex items-center justify-end gap-2">Age :&nbsp;<span contenteditable="plaintext-only" id="billPatientAge" class="line-input w-10 text-center" oninput="saveBillData()"></span>Yrs&nbsp;&nbsp;|&nbsp;&nbsp;Sex :<select id="billGenderSelect" class="gender-select mr-1" onchange="handleGenderChange()"><option value="Male">Male</option><option value="Female">Female</option></select><span id="genderPrint" class="gender-print-text hidden font-extrabold text-rose-600 text-[0.75rem] border-b border-dotted border-blue-900"></span></div>
-<div class="flex items-center col-span-2">Referred By :&nbsp;<select id="referredBySelect" class="referred-select flex-grow text-left cursor-pointer" onchange="handleReferredByChange()"><option value="DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.">DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.</option><option value="DR. E SUJATHA ANJANEYULU M.B.B.S., M.S. (OBG)">DR. E SUJATHA ANJANEYULU M.B.B.S., M.S. (OBG)</option><option value="CUSTOM">OTHERS (TYPE DOCTOR NAME)</option></select><div id="referredCustomWrapper" class="hidden flex-grow flex items-center relative"><input type="text" id="referredByCustom" class="line-input flex-grow text-left text-rose-600 pr-4" placeholder="Type doctor name here..." oninput="saveBillData()"><i class="fa-solid fa-rotate-left text-slate-400 hover:text-rose-600 cursor-pointer absolute right-1 text-[10px]" onclick="revertReferredBy()" title="Reset to list"></i></div><span id="referredByPrint" class="referred-print-text hidden font-extrabold text-rose-600 text-[0.75rem] border-b border-dotted border-blue-900"></span></div>
+<div class="flex flex-wrap items-center gap-2.5 text-[11px] font-black tracking-wide">
+<span class="inline-flex items-center gap-1 text-amber-300"><i class="fa-solid fa-coins"></i>Total: <span id="mornTotalAmt" class="text-white text-[11.5px]">₹0</span></span>
+<span class="text-teal-300">|</span>
+<span class="inline-flex items-center gap-1 text-emerald-300"><i class="fa-solid fa-money-bill-wave"></i>Cash: <span id="mornCashAmt" class="text-white text-[11.5px]">₹0</span></span>
+<span class="text-teal-300">|</span>
+<span class="inline-flex items-center gap-1 text-sky-300"><i class="fa-solid fa-mobile-screen"></i>Online: <span id="mornOnlineAmt" class="text-white text-[11.5px]">₹0</span></span>
 </div>
-<div class="receipt-headline">DIAGNOSTIC TEST REPORT BILL & RECEIPT</div>
-<table class="investigation-table">
-<thead><tr><th style="width: 8%;">S.No</th><th style="width: 72%;">Investigation Description</th><th style="width: 20%; text-align: right;">Amount (₹)</th></tr></thead>
-<tbody id="investigationTableBody">
-<tr id="tableRow_1"><td class="text-center">1</td><td><input type="text" id="inv_name_1" placeholder="Enter test details" oninput="handleRowInput(1)"></td><td><input type="text" id="inv_amt_1" class="text-right" placeholder="0.00" oninput="handleTableAmountChange()"></td></tr>
-<tr id="tableRow_2"><td class="text-center">2</td><td><input type="text" id="inv_name_2" placeholder="Enter test details" oninput="handleRowInput(2)"></td><td><input type="text" id="inv_amt_2" class="text-right" placeholder="0.00" oninput="handleTableAmountChange()"></td></tr>
-<tr id="tableRow_3"><td class="text-center">3</td><td><input type="text" id="inv_name_3" placeholder="Enter test details" oninput="handleRowInput(3)"></td><td><input type="text" id="inv_amt_3" class="text-right" placeholder="0.00" oninput="handleTableAmountChange()"></td></tr>
-<tr id="tableRow_4"><td class="text-center">4</td><td><input type="text" id="inv_name_4" placeholder="Enter test details" oninput="handleRowInput(4)"></td><td><input type="text" id="inv_amt_4" class="text-right" placeholder="0.00" oninput="handleTableAmountChange()"></td></tr>
-<tr id="tableRow_5"><td class="text-center">5</td><td><input type="text" id="inv_name_5" placeholder="Enter test details" oninput="handleRowInput(5)"></td><td><input type="text" id="inv_amt_5" class="text-right" placeholder="0.00" oninput="handleTableAmountChange()"></td></tr>
-<tr id="tableRow_6"><td class="text-center">6</td><td><input type="text" id="inv_name_6" placeholder="Enter test details" oninput="handleRowInput(6)"></td><td><input type="text" id="inv_amt_6" class="text-right" placeholder="0.00" oninput="handleTableAmountChange()"></td></tr>
-</tbody>
-<tfoot><tr class="font-extrabold bg-slate-50"><td colspan="2" class="text-right text-blue-900 border border-slate-300 py-1">Total Amount Received:</td><td id="totalAmountDisplay" class="text-right text-rose-600 font-extrabold border border-slate-300 py-1 px-2">0.00</td></tr></tfoot>
+</div>
+<div class="w-full overflow-x-auto bg-white">
+<table class="w-full bills-tbl border-collapse">
+<thead>
+<tr>
+<th class="text-center">S.No</th>
+<th class="text-center">ID</th>
+<th class="text-left">Patient Name</th>
+<th class="text-center">Tests</th>
+<th class="text-right">Total Amount</th>
+</tr>
+</thead>
+<tbody id="morningBillsTbody"></tbody>
 </table>
-<div class="text-[0.62rem] font-bold text-indigo-900 uppercase flex items-baseline gap-1 z-10 mb-1"><span>Rupees in words :</span><span id="rupeesInWords" class="line-input-words text-rose-700 lowercase first-letter:uppercase">Zero Rupees Only</span></div>
-<div class="flex justify-between items-end text-[0.6rem] font-bold text-blue-900 mt-2 z-10"><div class="text-[0.48rem] text-slate-500 italic flex items-center gap-1 pb-1"></div><div class="text-center mr-2"><div class="w-36 border-b border-blue-900/40 mb-1"></div><p class="text-[0.52rem] font-bold uppercase tracking-wider text-blue-900">Authorized Signature</p></div></div>
 </div>
 </div>
+
+<!-- Right Side: Evening Section (3:00 PM - 12:00 AM) -->
+<div class="shift-card flex flex-col">
+<div class="shift-header-eve px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-1.5">
+<i class="fa-solid fa-moon text-amber-300 text-xs"></i>
+<h3 class="text-[11.5px] font-black uppercase tracking-wider">EVENING SECTION</h3>
+<span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-amber-200 ml-0.5"><i class="fa-solid fa-stopwatch text-amber-300"></i>3:00 PM - 12:00 AM</span>
+</div>
+<div class="flex flex-wrap items-center gap-2.5 text-[11px] font-black tracking-wide">
+<span class="inline-flex items-center gap-1 text-amber-300"><i class="fa-solid fa-coins"></i>Total: <span id="eveTotalAmt" class="text-white text-[11.5px]">₹0</span></span>
+<span class="text-teal-300">|</span>
+<span class="inline-flex items-center gap-1 text-emerald-300"><i class="fa-solid fa-money-bill-wave"></i>Cash: <span id="eveCashAmt" class="text-white text-[11.5px]">₹0</span></span>
+<span class="text-teal-300">|</span>
+<span class="inline-flex items-center gap-1 text-sky-300"><i class="fa-solid fa-mobile-screen"></i>Online: <span id="eveOnlineAmt" class="text-white text-[11.5px]">₹0</span></span>
+</div>
+</div>
+<div class="w-full overflow-x-auto bg-white">
+<table class="w-full bills-tbl border-collapse">
+<thead>
+<tr>
+<th class="text-center">S.No</th>
+<th class="text-center">ID</th>
+<th class="text-left">Patient Name</th>
+<th class="text-center">Tests</th>
+<th class="text-right">Total Amount</th>
+</tr>
+</thead>
+<tbody id="eveningBillsTbody"></tbody>
+</table>
+</div>
+</div>
+
+</div>
+</section>
 </main>
 
-<div id="billSuccessPopup" class="modal-overlay"><div class="modal-content border-t-4 border-emerald-500"><i class="fa-solid fa-circle-check text-4xl text-emerald-500 mb-2"></i><h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">SUCCESS</h2><p id="billSuccessText" class="text-slate-700 text-[11px] font-bold mt-1"></p><button class="btn-3d btn-emerald mt-4 mx-auto" onclick="closeBillSuccessPopup()">OK, Close</button></div></div>
-<div id="billErrorPopup" class="modal-overlay"><div class="modal-content border-t-4 border-rose-500"><i class="fa-solid fa-circle-exclamation text-4xl text-rose-500 mb-2"></i><h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">ATTENTION</h2><p id="billErrorText" class="text-slate-700 text-[11px] font-bold mt-1"></p><button class="btn-3d btn-rose mt-4 mx-auto" onclick="closeBillErrorPopup()">OK, Close</button></div></div>
-<div id="printWarningPopup" class="modal-overlay"><div class="modal-content border-t-4 border-indigo-500"><i class="fa-solid fa-floppy-disk text-4xl text-indigo-500 mb-2"></i><h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">SAVE REQUIRED</h2><p class="text-slate-700 text-[11px] font-bold mt-1">Please click the <b>SAVE</b> button to sync data before printing the bill.</p><button class="btn-3d btn-indigo mt-4 mx-auto" onclick="document.getElementById('printWarningPopup').style.display='none'">Got it</button></div></div>
+<!-- CM015 - Section 6: Datalist Suggestions -->
+<datalist id="suggest_pos_neg"><option value="Negative"></option><option value="Positive"></option><option value="Nil"></option><option value="Trace"></option><option value="+"></option><option value="++"></option><option value="+++"></option><option value="1:80"></option><option value="1:160"></option><option value="1:320"></option></datalist>
+<datalist id="suggest_reactive"><option value="Non - Reactive"></option><option value="Reactive"></option></datalist>
+<datalist id="suggest_urine_alb"><option value="Nil"></option><option value="Trace"></option><option value="Normal"></option><option value="Present"></option><option value="+"></option><option value="++"></option><option value="+++"></option></datalist>
+<datalist id="suggest_blood_grp"><option value="O Positive"></option><option value="O Negative"></option><option value="A Positive"></option><option value="A Negative"></option><option value="B Positive"></option><option value="B Negative"></option><option value="AB Positive"></option><option value="AB Negative"></option></datalist>
 
 <script>
-const TEMPLATE_TESTS = [{id:"serology",name:"Serology Report",category:"Serology",parameters:[{name:"C.R.P (C-Reactive Protein)",value:"",unit:"mg/l",normalRange:"00 - 06 mg/l",suggest:"suggest_pos_neg"},{name:"Salmonella Typhi 'O'",value:"",unit:"Titre",normalRange:"Negative (< 1:80)",suggest:"suggest_pos_neg"},{name:"Salmonella Typhi 'H'",value:"",unit:"Titre",normalRange:"Negative (< 1:80)",suggest:"suggest_pos_neg"},{name:"Salmonella Paratyphi 'AH'",value:"",unit:"Titre",normalRange:"Negative (< 1:80)",suggest:"suggest_pos_neg"},{name:"Salmonella Paratyphi 'BH'",value:"",unit:"Titre",normalRange:"Negative (< 1:80)",suggest:"suggest_pos_neg"},{name:"Dengue NS1 Antigen",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Dengue IgM Antibody",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Dengue IgG Antibody",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Ra Factor Test",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"HIV Test (Method I/II)",value:"",unit:"-",normalRange:"Non - Reactive",suggest:"suggest_reactive"},{name:"H.BsAg",value:"",unit:"-",normalRange:"Non - Reactive",suggest:"suggest_reactive"},{name:"H.C.V",value:"",unit:"-",normalRange:"Non - Reactive",suggest:"suggest_reactive"},{name:"V.D.R.L",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"}]},{id:"sugar",name:"Blood Sugar Profile",category:"Biochemistry",parameters:[{name:"Random Blood Sugar",value:"",unit:"mg/dl",normalRange:"70 - 160 mg/dl"},{name:"Fasting Blood Sugar",value:"",unit:"mg/dl",normalRange:"70 - 110 mg/dl"},{name:"Post Prandial Blood Sugar",value:"",unit:"mg/dl",normalRange:"110 - 160 mg/dl"}]},{id:"hematology",name:"Hematology & Hemoglobin",category:"Hematology",parameters:[{name:"Haemoglobin (Male)",value:"",unit:"gm%",normalRange:"Male: 14 - 18 gm%"},{name:"Haemoglobin (Female)",value:"",unit:"gm%",normalRange:"Female: 12 - 18 gm%"},{name:"Blood Grouping (ABO/Rh)",value:"",unit:"-",normalRange:"A / B / O / AB Group",suggest:"suggest_blood_grp"},{name:"M.P KIT (Malaria Antigen)",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Bleeding Time",value:"",unit:"Min/Sec",normalRange:"2 - 5 min"},{name:"Clotting Time",value:"",unit:"Min/Sec",normalRange:"3 - 6 min"},{name:"E.S.R (Westergren Method)",value:"",unit:"mm/hr",normalRange:"10 - 20 mm/hr"}]},{id:"hepatitis",name:"Hepatitis (HAV / IgM / IgG)",category:"Serology",parameters:[{name:"HAV Antibody",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"IgM Antibody",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"IgG Antibody",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"}]},{id:"urine_chem",name:"Urine Chemical Examination",category:"Urine Analysis",parameters:[{name:"Urine Albumin (Protein)",value:"",unit:"-",normalRange:"Nil",suggest:"suggest_urine_alb"},{name:"Urine Sugar (Glucose)",value:"",unit:"-",normalRange:"Nil",suggest:"suggest_urine_alb"},{name:"Bile Salts",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Bile Pigments",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Urine Ketone bodies",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Urine Pregnancy (UPT)",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"}]},{id:"urine_micro",name:"Urine Microscopic Deposits",category:"Urine Analysis",parameters:[{name:"Pus Cells",value:"",unit:"/hpf",normalRange:"0 - 5 /hpf"},{name:"R.B Cells (Red Blood Cells)",value:"",unit:"/hpf",normalRange:"Nil"},{name:"E.P.Cells (Epithelial)",value:"",unit:"/hpf",normalRange:"1 - 5 /hpf"},{name:"Urine Casts",value:"",unit:"-",normalRange:"Nil"},{name:"Urine Crystals",value:"",unit:"-",normalRange:"Nil"},{name:"Others / Yeast / Organisms",value:"",unit:"-",normalRange:"Nil"}]},{id:"bilirubin",name:"Bilirubin Panel",category:"Biochemistry",parameters:[{name:"Total Bilirubin",value:"",unit:"mg/dl",normalRange:"0.2 - 1.0 mg/dl"},{name:"Direct Bilirubin",value:"",unit:"mg/dl",normalRange:"0.0 - 0.4 mg/dl"},{name:"Indirect Bilirubin",value:"",unit:"mg/dl",normalRange:"0.2 - 0.8 mg/dl"}]},{id:"lft",name:"Liver Function Test (LFT)",category:"Biochemistry",parameters:[{name:"Total Bilirubin",value:"",unit:"mg/dl",normalRange:"0.2 - 1.0 mg/dl"},{name:"Direct Bilirubin",value:"",unit:"mg/dl",normalRange:"0.0 - 0.4 mg/dl"},{name:"Indirect Bilirubin",value:"",unit:"mg/dl",normalRange:"0.2 - 0.8 mg/dl"},{name:"Alkaline Phosphatase (ALP)",value:"",unit:"U/L",normalRange:"25 - 360 U/L"},{name:"SGOT (AST)",value:"",unit:"IU/ml",normalRange:"8 - 40 IU/ml"},{name:"SGPT (ALT)",value:"",unit:"IU/ml",normalRange:"5 - 40 IU/ml"},{name:"Total Proteins",value:"",unit:"gm/dl",normalRange:"6.4 - 8.4 gm/dl"},{name:"Albumin",value:"",unit:"mg/dl",normalRange:"3.2 - 5.5 mg/dl"}]},{id:"rft",name:"Renal Profile / Kidney Test",category:"Biochemistry",parameters:[{name:"Blood Urea",value:"",unit:"mg/dl",normalRange:"20 - 40 mg/dl"},{name:"Serum Creatinine",value:"",unit:"mg/dl",normalRange:"0.7 - 1.4 mg/dl"},{name:"Serum Uric Acid (Male)",value:"",unit:"mg/dl",normalRange:"4.0 - 8.5 mg/dl"},{name:"Serum Uric Acid (Female)",value:"",unit:"mg/dl",normalRange:"2.5 - 6.8 mg/dl"},{name:"Serum Calcium",value:"",unit:"mg/dl",normalRange:"8.5 - 10.0 mg/dl"}]},{id:"electrolytes",name:"Serum Electrolytes",category:"Biochemistry",parameters:[{name:"Sodium (Na+)",value:"",unit:"m.mole/lit",normalRange:"135 - 155 m.mole/lit"},{name:"Potassium (K+)",value:"",unit:"m.moles/lit",normalRange:"3.5 - 5.5 m.moles/lit"},{name:"Chloride (Cl-)",value:"",unit:"m.moles/lit",normalRange:"90 - 110 m.moles/lit"}]},{id:"troponin",name:"Troponin - I Card Test",category:"Biochemistry",parameters:[{name:"Troponin - I",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"}]},{id:"thyroid",name:"Thyroid Profile (T3, T4, TSH)",category:"Hormones",parameters:[{name:"T3 (Method: FIA)",value:"",unit:"mg/ML",normalRange:"0.5 - 1.8 mg/ML"},{name:"T4 (Method: FIA) Male",value:"",unit:"mg/DL",normalRange:"4.4 - 10.8 mg/DL"},{name:"T4 (Method: FIA) Female",value:"",unit:"mg/DL",normalRange:"4.8 - 11.6 mg/DL"},{name:"TSH (Method: FIA)",value:"",unit:"MIU/ML",normalRange:"0.5 - 5.5 MIU/ML"}]},{id:"hba1c",name:"HbA1c Test (Glycated)",category:"Biochemistry",parameters:[{name:"HbA1c Value",value:"",unit:"%",normalRange:"Normal: 4.5-6.5% | Good: <7%"}]},{id:"custom",name:"Custom General Profile",category:"General",parameters:[{name:"Custom Parameter",value:"",unit:"-",normalRange:"Normal",suggest:"suggest_pos_neg"}]}];
-TEMPLATE_TESTS.unshift({id:"cbp",name:"Complete Blood Picture (CBP)",category:"Hematology",parameters:[{name:"Haemoglobin (Male)",value:"",unit:"gm%",normalRange:"14 - 18 gm%"},{name:"Haemoglobin (Female)",value:"",unit:"gm%",normalRange:"12 - 16 gm%"},{name:"Total W.B.C Count",value:"",unit:"cells/cumm",normalRange:"4000 - 11000 cells/cumm"},{name:"Total R.B.C Count",value:"",unit:"mill/cumm",normalRange:"4.5 - 5.5 mill/cumm"},{name:"Platelet Count",value:"",unit:"lakhs/cumm",normalRange:"1.5 - 4.5 lakhs/cumm"},{name:"Neutrophils",value:"",unit:"%",normalRange:"40 - 80%"},{name:"Lymphocytes",value:"",unit:"%",normalRange:"20 - 40%"},{name:"Monocytes",value:"",unit:"%",normalRange:"2 - 10%"},{name:"Eosinophils",value:"",unit:"%",normalRange:"1 - 6%"},{name:"Basophils",value:"",unit:"%",normalRange:"0 - 2%"},{name:"Haematocrit (PCV)",value:"",unit:"%",normalRange:"37.0 - 45.0%"},{name:"MCV",value:"",unit:"fl",normalRange:"77 - 91 fl"},{name:"MCH",value:"",unit:"pg",normalRange:"24 - 30 pg"},{name:"MCHC",value:"",unit:"%",normalRange:"30 - 35%"}]});
-let defaultDoctor = 'DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.';
-let patientDetails = JSON.parse(localStorage.getItem('sanjeeva_patient_details')) || { patientId: '', name: '', age: '', gender: 'Male', referredBy: defaultDoctor, date: new Date().toISOString().split('T')[0], phone: '' };
-let activeTests = JSON.parse(localStorage.getItem('sanjeeva_active_tests')) || [];
-const BILL_URL = "https://script.google.com/macros/s/AKfycbypi8BzigPqeY07fJ5mOtQsqgRAmLt_Cbhgj1BY1St3ngPhsEzmVrlIMXoAleoNnIcO/exec";
-let currentMainView = 'report';
-let isBillSaved = false;
+// CM016 - Common Links And Deployed Cloudflare Worker URL
+const FAVICON_ICON_URL="https://pub-78048a60f0da4f3ea04ceaf5cc1d2002.r2.dev/sanjeva-hospital-fevicon-icon.png";
+const HOSPITAL_LOGO_URL="https://pub-78048a60f0da4f3ea04ceaf5cc1d2002.r2.dev/sanjeva-hospital-fevicon-icon.png";
+const PWA_APP_ICON_URL="https://pub-78048a60f0da4f3ea04ceaf5cc1d2002.r2.dev/sanjeva-hospital-fevicon-icon.png";
+const LAB_WORKER_URL="https://wc-main-lab-system.contact-sanjeevahospital.workers.dev/";
+const HOSPITAL_WEBSITE_URL="www.sanjeevahospital.in";
 
-const persistState = () => { localStorage.setItem('sanjeeva_patient_details', JSON.stringify(patientDetails)); localStorage.setItem('sanjeeva_active_tests', JSON.stringify(activeTests)); };
-const notify = (msg) => { const t = document.getElementById('toastNotification'); document.getElementById('toastText').innerText = msg; t.classList.remove('hidden'); t.classList.add('flex'); setTimeout(() => { t.classList.remove('flex'); t.classList.add('hidden'); }, 3000); };
-const getFormattedTodayDate = () => { const d = new Date(); const m = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"]; return `${("0"+d.getDate()).slice(-2)} ${m[d.getMonth()]} ${d.getFullYear()}`.toUpperCase(); };
-const parseDBDate = (str) => { if(!str) return new Date().toISOString().split('T')[0]; const p = str.split(' '); if(p.length===3) { const m = {"JAN":"01","FEB":"02","MAR":"03","APR":"04","MAY":"05","JUN":"06","JUL":"07","AUG":"08","SEP":"09","OCT":"10","NOV":"11","DEC":"12"}; return p[2]+'-'+m[p[1]]+'-'+("0"+p[0]).slice(-2); } return new Date().toISOString().split('T')[0]; };
-const numToWords = (num) => { if (num == 0) return 'Zero Rupees Only'; const a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen']; const b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety']; const format = (n, s) => n > 0 ? (n < 20 ? a[n] : b[Math.floor(n/10)] + (n%10 ? ' ' + a[n%10] : '')) + ' ' + s + ' ' : ''; let str = ''; str += format(Math.floor(num/10000000), 'Crore'); str += format(Math.floor((num%10000000)/100000), 'Lakh'); str += format(Math.floor((num%100000)/1000), 'Thousand'); str += format(Math.floor((num%1000)/100), 'Hundred'); const rem = num % 100; if (rem > 0) { str += (str != '' ? 'and ' : '') + (rem < 20 ? a[rem] : b[Math.floor(rem/10)] + (rem%10 ? ' ' + a[rem%10] : '')); } return str.trim() + ' Rupees Only'; };
+// CM017 - System Configuration And 14 Diagnostic Lab Profiles
+const HOSPITAL_NAME_TEXT="SANJEEVA MULTISPECIALITY HOSPITAL";
+const FEVICON_TITLE_TEXT="SMH ALG - Lab";
+const HOSPITAL_PHONE_TEXT="9100349825";
+const HOSPITAL_EMAIL_TEXT="contact.sanjeevahospital@gmail.com";
+const HOSPITAL_ADDRESS_TEXT="D.No: 1-7-26, Peddanna Street, Allagadda, Nandyala Dist - 518543";
+const PWA_APP_SHORT_NAME="SMH ALG - Lab";
+const DEFAULT_DOCTOR_NAME="DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.";
+const STORAGE_KEY_PATIENT="smh_lab_patient_v2";
+const STORAGE_KEY_TESTS="smh_lab_tests_v2";
+const STORAGE_KEY_AUTH="smh_lab_auth_v2";
+const STORAGE_KEY_REMEMBER="smh_lab_remember_v2";
+const PAGE1_MAX_UNITS=172;
+const PAGE2_MAX_UNITS=172;
+const TEMPLATE_TESTS=[
+{id:"cbp",name:"Complete Blood Picture (CBP)",category:"Hematology",hasValueColumn:true,parameters:[{name:"Haemoglobin (Male)",valNum:"",value:"",unit:"gm%",normalRange:"14 - 18 gm%"},{name:"Haemoglobin (Female)",valNum:"",value:"",unit:"gm%",normalRange:"12 - 16 gm%"},{name:"Total W.B.C Count",valNum:"",value:"",unit:"cells/cumm",normalRange:"4000 - 11000 cells/cumm"},{name:"Total R.B.C Count",valNum:"",value:"",unit:"mill/cumm",normalRange:"4.5 - 5.5 mill/cumm"},{name:"Platelet Count",valNum:"",value:"",unit:"lakhs/cumm",normalRange:"1.5 - 4.5 lakhs/cumm"},{name:"Neutrophils",valNum:"",value:"",unit:"%",normalRange:"40 - 80%"},{name:"Lymphocytes",valNum:"",value:"",unit:"%",normalRange:"20 - 40%"},{name:"Monocytes",valNum:"",value:"",unit:"%",normalRange:"2 - 10%"},{name:"Eosinophils",valNum:"",value:"",unit:"%",normalRange:"1 - 6%"},{name:"Basophils",valNum:"",value:"",unit:"%",normalRange:"0 - 2%"},{name:"Haematocrit (PCV)",valNum:"",value:"",unit:"%",normalRange:"37.0 - 45.0%"},{name:"MCV",valNum:"",value:"",unit:"fl",normalRange:"77 - 91 fl"},{name:"MCH",valNum:"",value:"",unit:"pg",normalRange:"24 - 30 pg"},{name:"MCHC",valNum:"",value:"",unit:"%",normalRange:"30 - 35%"}]},
+{id:"serology",name:"Serology Report",category:"Serology",hasValueColumn:true,parameters:[{name:"C.R.P (C-Reactive Protein)",valNum:"",value:"",unit:"mg/l",normalRange:"00 - 06 mg/l",suggest:"suggest_pos_neg"},{name:"Salmonella Typhi 'O'",valNum:"",value:"",unit:"Titre",normalRange:"Negative (< 1:80)",suggest:"suggest_pos_neg"},{name:"Salmonella Typhi 'H'",valNum:"",value:"",unit:"Titre",normalRange:"Negative (< 1:80)",suggest:"suggest_pos_neg"},{name:"Salmonella Paratyphi 'AH'",valNum:"",value:"",unit:"Titre",normalRange:"Negative (< 1:80)",suggest:"suggest_pos_neg"},{name:"Salmonella Paratyphi 'BH'",valNum:"",value:"",unit:"Titre",normalRange:"Negative (< 1:80)",suggest:"suggest_pos_neg"},{name:"Dengue NS1 Antigen",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Dengue IgM Antibody",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Dengue IgG Antibody",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Ra Factor Test",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"HIV Test (Method I/II)",valNum:"",value:"",unit:"-",normalRange:"Non - Reactive",suggest:"suggest_reactive"},{name:"H.BsAg",valNum:"",value:"",unit:"-",normalRange:"Non - Reactive",suggest:"suggest_reactive"},{name:"H.C.V",valNum:"",value:"",unit:"-",normalRange:"Non - Reactive",suggest:"suggest_reactive"},{name:"V.D.R.L",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"}]},
+{id:"sugar",name:"Blood Sugar Profile",category:"Biochemistry",hasValueColumn:true,parameters:[{name:"Random Blood Sugar",valNum:"",value:"",unit:"mg/dl",normalRange:"70 - 160 mg/dl"},{name:"Fasting Blood Sugar",valNum:"",value:"",unit:"mg/dl",normalRange:"70 - 110 mg/dl"},{name:"Post Prandial Blood Sugar",valNum:"",value:"",unit:"mg/dl",normalRange:"110 - 160 mg/dl"}]},
+{id:"hematology",name:"Hematology & Hemoglobin",category:"Hematology",hasValueColumn:true,parameters:[{name:"Haemoglobin (Male)",valNum:"",value:"",unit:"gm%",normalRange:"Male: 14 - 18 gm%"},{name:"Haemoglobin (Female)",valNum:"",value:"",unit:"gm%",normalRange:"Female: 12 - 18 gm%"},{name:"Blood Grouping (ABO/Rh)",valNum:"",value:"",unit:"-",normalRange:"A / B / O / AB Group",suggest:"suggest_blood_grp"},{name:"M.P KIT (Malaria Antigen)",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Bleeding Time",valNum:"",value:"",unit:"Min/Sec",normalRange:"2 - 5 min"},{name:"Clotting Time",valNum:"",value:"",unit:"Min/Sec",normalRange:"3 - 6 min"},{name:"E.S.R (Westergren Method)",valNum:"",value:"",unit:"mm/hr",normalRange:"10 - 20 mm/hr"}]},
+{id:"hepatitis",name:"Hepatitis (HAV / IgM / IgG)",category:"Serology",hasValueColumn:true,parameters:[{name:"HAV Antibody",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"IgM Antibody",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"IgG Antibody",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"}]},
+{id:"urine_chem",name:"Urine Chemical Examination",category:"Urine Analysis",hasValueColumn:true,parameters:[{name:"Urine Albumin (Protein)",valNum:"",value:"",unit:"-",normalRange:"Nil",suggest:"suggest_urine_alb"},{name:"Urine Sugar (Glucose)",valNum:"",value:"",unit:"-",normalRange:"Nil",suggest:"suggest_urine_alb"},{name:"Bile Salts",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Bile Pigments",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Urine Ketone bodies",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"},{name:"Urine Pregnancy (UPT)",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"}]},
+{id:"urine_micro",name:"Urine Microscopic Deposits",category:"Urine Analysis",hasValueColumn:true,parameters:[{name:"Pus Cells",valNum:"",value:"",unit:"/hpf",normalRange:"0 - 5 /hpf"},{name:"R.B Cells (Red Blood Cells)",valNum:"",value:"",unit:"/hpf",normalRange:"Nil"},{name:"E.P.Cells (Epithelial)",valNum:"",value:"",unit:"/hpf",normalRange:"1 - 5 /hpf"},{name:"Urine Casts",valNum:"",value:"",unit:"-",normalRange:"Nil"},{name:"Urine Crystals",valNum:"",value:"",unit:"-",normalRange:"Nil"},{name:"Others / Yeast / Organisms",valNum:"",value:"",unit:"-",normalRange:"Nil"}]},
+{id:"bilirubin",name:"Bilirubin Panel",category:"Biochemistry",hasValueColumn:true,parameters:[{name:"Total Bilirubin",valNum:"",value:"",unit:"mg/dl",normalRange:"0.2 - 1.0 mg/dl"},{name:"Direct Bilirubin",valNum:"",value:"",unit:"mg/dl",normalRange:"0.0 - 0.4 mg/dl"},{name:"Indirect Bilirubin",valNum:"",value:"",unit:"mg/dl",normalRange:"0.2 - 0.8 mg/dl"}]},
+{id:"lft",name:"Liver Function Test (LFT)",category:"Biochemistry",hasValueColumn:true,parameters:[{name:"Total Bilirubin",valNum:"",value:"",unit:"mg/dl",normalRange:"0.2 - 1.0 mg/dl"},{name:"Direct Bilirubin",valNum:"",value:"",unit:"mg/dl",normalRange:"0.0 - 0.4 mg/dl"},{name:"Indirect Bilirubin",valNum:"",value:"",unit:"mg/dl",normalRange:"0.2 - 0.8 mg/dl"},{name:"Alkaline Phosphatase (ALP)",valNum:"",value:"",unit:"U/L",normalRange:"25 - 360 U/L"},{name:"SGOT (AST)",valNum:"",value:"",unit:"IU/ml",normalRange:"8 - 40 IU/ml"},{name:"SGPT (ALT)",valNum:"",value:"",unit:"IU/ml",normalRange:"5 - 40 IU/ml"},{name:"Total Proteins",valNum:"",value:"",unit:"gm/dl",normalRange:"6.4 - 8.4 gm/dl"},{name:"Albumin",valNum:"",value:"",unit:"mg/dl",normalRange:"3.2 - 5.5 mg/dl"}]},
+{id:"rft",name:"Renal Profile / Kidney Test",category:"Biochemistry",hasValueColumn:true,parameters:[{name:"Blood Urea",valNum:"",value:"",unit:"mg/dl",normalRange:"20 - 40 mg/dl"},{name:"Serum Creatinine",valNum:"",value:"",unit:"mg/dl",normalRange:"0.7 - 1.4 mg/dl"},{name:"Serum Uric Acid (Male)",valNum:"",value:"",unit:"mg/dl",normalRange:"4.0 - 8.5 mg/dl"},{name:"Serum Uric Acid (Female)",valNum:"",value:"",unit:"mg/dl",normalRange:"2.5 - 6.8 mg/dl"},{name:"Serum Calcium",valNum:"",value:"",unit:"mg/dl",normalRange:"8.5 - 10.0 mg/dl"}]},
+{id:"electrolytes",name:"Serum Electrolytes",category:"Biochemistry",hasValueColumn:true,parameters:[{name:"Sodium (Na+)",valNum:"",value:"",unit:"m.mole/lit",normalRange:"135 - 155 m.mole/lit"},{name:"Potassium (K+)",valNum:"",value:"",unit:"m.moles/lit",normalRange:"3.5 - 5.5 m.moles/lit"},{name:"Chloride (Cl-)",valNum:"",value:"",unit:"m.moles/lit",normalRange:"90 - 110 m.moles/lit"}]},
+{id:"troponin",name:"Troponin - I Card Test",category:"Biochemistry",hasValueColumn:true,parameters:[{name:"Troponin - I",valNum:"",value:"",unit:"-",normalRange:"Negative",suggest:"suggest_pos_neg"}]},
+{id:"thyroid",name:"Thyroid Profile (T3, T4, TSH)",category:"Hormones",hasValueColumn:true,parameters:[{name:"T3 (Method: FIA)",valNum:"",value:"",unit:"mg/ML",normalRange:"0.5 - 1.8 mg/ML"},{name:"T4 (Method: FIA) Male",valNum:"",value:"",unit:"mg/DL",normalRange:"4.4 - 10.8 mg/DL"},{name:"T4 (Method: FIA) Female",valNum:"",value:"",unit:"mg/DL",normalRange:"4.8 - 11.6 mg/DL"},{name:"TSH (Method: FIA)",valNum:"",value:"",unit:"MIU/ML",normalRange:"0.5 - 5.5 MIU/ML"}]},
+{id:"hba1c",name:"HbA1c Test (Glycated)",category:"Biochemistry",hasValueColumn:true,parameters:[{name:"HbA1c Value",valNum:"",value:"",unit:"%",normalRange:"Normal: 4.5-6.5% | Good: <7%"}]}
+];
 
-const toggleMainView = () => { 
-    currentMainView = currentMainView === 'report' ? 'bill' : 'report'; 
-    const sg = document.getElementById('selectionGrid'); 
-    const rv = document.getElementById('reportViewWrapper'); 
-    const bv = document.getElementById('billingViewWrapper'); 
-    const rpBtn = document.getElementById('reportPrintBtn'); 
-    const bpBtn = document.getElementById('billPrintBtn'); 
-    const tvt = document.getElementById('toggleViewText'); 
-    const saveBtn = document.getElementById('commitBtn_9381');
-    
-    if (currentMainView === 'bill') { 
-        sg.classList.add('hidden'); 
-        rv.classList.add('hidden'); rv.classList.remove('flex'); 
-        bv.classList.remove('hidden'); bv.classList.add('flex'); 
-        rpBtn.classList.add('hidden'); 
-        bpBtn.classList.remove('hidden'); 
-        saveBtn.classList.remove('hidden'); // Show Save btn in bill mode
-        tvt.innerText = 'Lab Report'; 
-        syncToBillModal(); syncTestsToBill(); updatePrintBtnState(); 
-    } else { 
-        sg.classList.remove('hidden'); 
-        rv.classList.remove('hidden'); rv.classList.add('flex'); 
-        bv.classList.add('hidden'); bv.classList.remove('flex'); 
-        rpBtn.classList.remove('hidden'); 
-        bpBtn.classList.add('hidden'); 
-        saveBtn.classList.add('hidden'); // Hide Save btn in lab report mode
-        tvt.innerText = 'Laboratory Bill'; 
-    } 
-};
-const attemptLogin = () => { const u = document.getElementById('loginUsername').value; const p = document.getElementById('loginPassword').value; const e = document.getElementById('loginError'); if (u === 'LABORATORY' && p === 'LAB') { sessionStorage.setItem('sanjeeva_auth', 'true'); e.classList.add('hidden'); checkAuth(); } else { e.classList.remove('hidden'); } };
-const checkAuth = () => { if (sessionStorage.getItem('sanjeeva_auth') === 'true') { document.body.classList.add('authenticated'); loadBillFormData(); } else { document.body.classList.remove('authenticated'); } };
-const triggerResetConfirm = () => { document.getElementById('confirmModal').classList.remove('hidden'); document.getElementById('confirmModal').classList.add('flex'); };
-const dismissResetConfirm = () => { document.getElementById('confirmModal').classList.remove('flex'); document.getElementById('confirmModal').classList.add('hidden'); };
-const executeReset = () => { patientDetails = { patientId: '', name: '', age: '', gender: 'Male', referredBy: defaultDoctor, date: new Date().toISOString().split('T')[0], phone: '' }; activeTests = []; document.getElementById('ppIdInput').value = ''; document.getElementById('mobileInput').value = ''; persistState(); drawAll(); dismissResetConfirm(); doBillResetSync(); notify("All data completely reset."); };
-const triggerReportPrint = () => { document.body.classList.remove('print-bill-mode'); document.getElementById('p_refPrintText').innerText = patientDetails.referredBy; window.print(); };
-const triggerBillPrint = () => { document.body.classList.add('print-bill-mode'); window.print(); setTimeout(() => document.body.classList.remove('print-bill-mode'), 1000); };
-const handleBillPrintClick = () => { if (!isBillSaved) { document.getElementById('printWarningPopup').style.display='flex'; return; } triggerBillPrint(); };
-const updatePrintBtnState = () => { const b = document.getElementById('billPrintBtn'); if(isBillSaved){ b.classList.remove('opacity-50'); } else { b.classList.add('opacity-50'); } };
+// CM018 - Strict IST Date (DD MMM YYYY) And 12-Hour Time (HH:MM AM/PM) Helpers
+const MONTHS_3=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function getIstDateTimeObj(customDate){const base=customDate?new Date(customDate):new Date();const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).formatToParts(base);const map={};parts.forEach(p=>{map[p.type]=p.value;});const dateFormatted=`${map.day} ${map.month} ${map.year}`;const timeFormatted=`${map.hour}:${map.minute} ${(map.dayPeriod||'AM').toUpperCase()}`;return{dateStr:dateFormatted,timeStr:timeFormatted,fullStr:`${dateFormatted} (${timeFormatted})`};}
+function formatAnyDateToStrictIst(raw){if(!raw)return getIstDateTimeObj().dateStr;const str=String(raw).trim();if(/^\d{2}\s[A-Za-z]{3}\s\d{4}$/.test(str)){const p=str.split(' ');return`${p[0]} ${p[1].charAt(0).toUpperCase()+p[1].slice(1).toLowerCase()} ${p[2]}`;}if(/^\d{4}-\d{2}-\d{2}/.test(str)){const p=str.substring(0,10).split('-');return`${p[2]} ${MONTHS_3[parseInt(p[1],10)-1]||'Jan'} ${p[0]}`;}const d=new Date(str);return isNaN(d.getTime())?getIstDateTimeObj().dateStr:getIstDateTimeObj(d).dateStr;}
+function updateLiveIstHeaderClock(){const el=document.getElementById('liveIstClock');if(el){const ist=getIstDateTimeObj();el.innerText=`${ist.dateStr} | ${ist.timeStr}`;}}
+function handleReportDateSelect(val){if(!val)return;const fDate=formatAnyDateToStrictIst(val);document.getElementById('p_date').value=fDate;updatePatientField('date',fDate);}
+function refreshCurrentIstTime(){const nowIst=getIstDateTimeObj();document.getElementById('p_time').value=nowIst.timeStr;updatePatientField('time',nowIst.timeStr);}
 
-const updatePatientField = (f, v) => { patientDetails[f] = v; persistState(); if(currentMainView === 'report') syncToBillModal(); };
-const toggleProfile = (id, cb) => { if (cb.checked) { if (activeTests.some(t => t.id === id)) return; const tpl = TEMPLATE_TESTS.find(t => t.id === id); activeTests.push({ ...tpl, uniqueId: tpl.id + '-' + Date.now(), parameters: tpl.parameters.map(p => ({ ...p, printEnabled: true, comment: '' })) }); persistState(); drawActiveTests(); drawSelectionGrid(); notify("Added " + tpl.name); syncTestsToBill(); } else { activeTests = activeTests.filter(t => t.id !== id); persistState(); drawActiveTests(); drawSelectionGrid(); notify("Removed profile."); syncTestsToBill(); } };
-const updateParameterValue = (uid, pidx, f, v) => { activeTests = activeTests.map(t => { if (t.uniqueId === uid) { t.parameters[pidx][f] = v; } return t; }); persistState(); };
-const toggleParamRowPrint = (uid, pidx, chk) => { activeTests = activeTests.map(t => { if (t.uniqueId === uid) { t.parameters[pidx].printEnabled = chk; } return t; }); persistState(); const r = document.getElementById(`row-${uid}-${pidx}`); if (chk) { r.classList.remove('row-unchecked', 'row-unchecked-print'); } else { r.classList.add('row-unchecked', 'row-unchecked-print'); } };
-const drawSelectionGrid = () => { const g = document.getElementById('selectionGrid'); g.innerHTML = ''; TEMPLATE_TESTS.forEach(t => { const a = activeTests.some(x => x.id === t.id); const c = document.createElement('label'); c.className = 'flex flex-col items-start justify-center px-1.5 py-0.5 rounded border border-teal-700 cursor-pointer transition-all h-full ' + (a ? 'bg-teal-700/80 border-teal-400 shadow-inner' : 'bg-teal-800/50 hover:bg-teal-700/60'); c.innerHTML = `<div class="w-full flex items-center justify-between"><input type="checkbox" class="w-3 h-3 accent-teal-500 pointer-events-none" ${a ? 'checked' : ''} onchange="toggleProfile('${t.id}', this)"><span class="text-[6px] font-bold block ${a ? 'text-teal-300' : 'text-teal-100/50'}">${t.category}</span></div><p class="text-[7.5px] font-extrabold uppercase leading-tight mt-0.5 ${a ? 'text-white' : 'text-teal-50'}">${t.name}</p>`; g.appendChild(c); }); };
-const drawActiveTests = () => { const g = document.getElementById('selectedTestsGrid'); const e = document.getElementById('emptyStatePlaceholder'); g.innerHTML = ''; if (activeTests.length === 0) { e.classList.remove('hidden'); return; } e.classList.add('hidden'); activeTests.forEach(t => { const c = document.createElement('div'); c.className = 'test-card border border-slate-100 rounded p-1 relative shadow-sm'; let rws = ''; t.parameters.forEach((p, pidx) => { const chk = p.printEnabled !== false; const sc = chk ? '' : 'row-unchecked row-unchecked-print opacity-40'; const dl = p.suggest ? `list="${p.suggest}"` : ''; rws += `<tr id="row-${t.uniqueId}-${pidx}" class="border-b border-slate-50 ${sc}"><td class="py-0.5 px-0.5 text-center print-hidden w-5"><input type="checkbox" class="w-3 h-3 accent-teal-600 cursor-pointer" ${chk ? 'checked' : ''} onchange="toggleParamRowPrint('${t.uniqueId}', ${pidx}, this.checked)"></td><td class="py-0.5 font-bold text-slate-800"><input type="text" value="${p.name}" oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'name', this.value)" class="direct-input font-bold text-[10.5px]"></td><td class="py-0.5 text-center font-extrabold text-teal-950"><input type="text" value="${p.value}" placeholder="Enter..." ${dl} oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'value', this.value)" class="direct-input text-center text-teal-900 font-extrabold text-[12px]"></td><td class="py-0.5 text-center text-slate-700"><input type="text" value="${p.unit}" oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'unit', this.value)" class="direct-input text-center font-bold text-[10.5px]"></td><td class="py-0.5 text-center text-slate-700"><input type="text" value="${p.normalRange}" oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'normalRange', this.value)" class="direct-input text-center font-bold text-[10px]"></td><td class="py-0.5 text-right text-slate-500 italic"><input type="text" value="${p.comment || ''}" placeholder="Comment..." oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'comment', this.value)" class="direct-input text-right font-bold text-[10px]"></td></tr>`; }); c.innerHTML = `<div class="flex justify-between items-center border-b-[1.5px] border-teal-800 pb-0.5 mb-1 bg-teal-50/50 px-1 rounded"><span class="text-[11px] font-extrabold text-teal-900 uppercase tracking-wider truncate">${t.name}</span><button onclick="activeTests = activeTests.filter(x => x.uniqueId !== '${t.uniqueId}'); persistState(); drawActiveTests(); drawSelectionGrid(); syncTestsToBill();" class="p-0.5 text-slate-400 hover:text-red-600 print-hidden transition-colors"><i class="fa-solid fa-xmark text-sm"></i></button></div><table class="w-full text-left text-[11px]"><thead><tr class="border-b border-slate-200 text-slate-500 font-extrabold uppercase text-[9px] tracking-wider"><th class="py-0.5 w-5 print-hidden"></th><th class="py-0.5 w-4/12">Parameter</th><th class="py-0.5 w-2/12 text-center">Result</th><th class="py-0.5 w-2/12 text-center">Unit</th><th class="py-0.5 w-2/12 text-center">Reference Range</th><th class="py-0.5 w-2/12 text-right">Comment</th></tr></thead><tbody>${rws}</tbody></table>`; g.appendChild(c); }); if(window.lucide) lucide.createIcons(); };
-const updatePatientFormUI = () => { document.getElementById('p_name').value = patientDetails.name || ''; document.getElementById('p_age').value = patientDetails.age || ''; document.getElementById('p_gender').value = patientDetails.gender || 'Male'; document.getElementById('p_id').value = patientDetails.patientId || ''; document.getElementById('p_date').value = patientDetails.date || new Date().toISOString().split('T')[0]; document.getElementById('mobileInput').value = patientDetails.phone || ''; const rb = patientDetails.referredBy; const sel = document.getElementById('p_referredBySelect'); const wrp = document.getElementById('p_refCustomWrapper'); const isDef = Array.from(sel.options).some(o => o.value === rb && o.value !== 'CUSTOM'); if (isDef) { sel.value = rb; sel.classList.remove('hidden'); wrp.classList.add('hidden'); wrp.classList.remove('flex'); } else if (rb) { sel.value = 'CUSTOM'; sel.classList.add('hidden'); wrp.classList.remove('hidden'); wrp.classList.add('flex'); document.getElementById('p_referredByCustom').value = rb; } document.getElementById('p_refPrintText').innerText = rb; };
-const drawAll = () => { drawSelectionGrid(); drawActiveTests(); updatePatientFormUI(); };
+// CM019 - Input Validation Doctor Name Matcher And Text Formatting
+function toTitleCaseWords(str){return String(str||'').replace(/\S+/g,word=>word.charAt(0).toUpperCase()+word.slice(1).toLowerCase());}
+function resolveFullDoctorNameFrontend(rawDoc){const d=String(rawDoc||'').trim();if(!d)return DEFAULT_DOCTOR_NAME;const up=d.toUpperCase();if(up.includes('SUJATHA')||up.includes('SUJATA'))return'DR. E. SUJATHA ANJANEYULU M.B.B.S., M.S. (OBG)';if(up.includes('ANJANEYULU'))return'DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.';if(up.includes('CHANDRASEKHAR')||up.includes('CHANDRA'))return'DR. A. CHANDRASEKHAR REDDY M.S. (ENT)';if(up.includes('CHANTI'))return'DR. CHANTI BABU M.S. (ORTHO)';return d;}
+function handleUsernameInput(el){el.value=el.value.replace(/[^a-zA-Z0-9]/g,'').toUpperCase();}
+function handlePatientNameInput(el){const pos=el.selectionStart;el.value=toTitleCaseWords(el.value);if(typeof el.setSelectionRange==='function'){el.setSelectionRange(pos,pos);}updatePatientField('name',el.value);}
+function handleCustomDoctorInput(){const dName=document.getElementById('p_refCustomDocName').value.trim();const dSpecRaw=document.getElementById('p_refCustomDocSpec').value.trim();const cleanSpec=dSpecRaw.replace(/^\(|\)$/g,'').trim();const combined=dName&&cleanSpec?`${dName} (${cleanSpec})`:(dName||(cleanSpec?`(${cleanSpec})`:''));patientDetails.customDocName=dName;patientDetails.customDocSpec=cleanSpec;updatePatientField('referredBy',combined);document.getElementById('p_refPrintText').innerText=combined;}
+function notify(msg){const t=document.getElementById('toastNotification');document.getElementById('toastText').innerText=msg;t.classList.remove('hidden');t.classList.add('flex');setTimeout(()=>{t.classList.remove('flex');t.classList.add('hidden');},3000);}
+function numToWords(num){if(num==0)return'Zero Rupees Only';const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];const b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];const format=(n,s)=>n>0?(n<20?a[n]:b[Math.floor(n/10)]+(n%10?' '+a[n%10]:''))+' '+s+' ':'';let str='';str+=format(Math.floor(num/10000000),'Crore');str+=format(Math.floor((num%10000000)/100000),'Lakh');str+=format(Math.floor((num%100000)/1000),'Thousand');str+=format(Math.floor((num%1000)/100),'Hundred');const rem=num%100;if(rem>0){str+=(str!=''?'and ':'')+(rem<20?a[rem]:b[Math.floor(rem/10)]+(rem%10?' '+a[rem%10]:''));}return str.trim()+' Rupees Only';}
 
-const handleReportRefChange = () => { const sel = document.getElementById('p_referredBySelect'); const wrp = document.getElementById('p_refCustomWrapper'); const cst = document.getElementById('p_referredByCustom'); if(sel.value === 'CUSTOM') { sel.classList.add('hidden'); wrp.classList.remove('hidden'); wrp.classList.add('flex'); cst.focus(); updatePatientField('referredBy', ''); } else { updatePatientField('referredBy', sel.value); } document.getElementById('p_refPrintText').innerText = patientDetails.referredBy; };
-const revertReportRef = () => { const sel = document.getElementById('p_referredBySelect'); const wrp = document.getElementById('p_refCustomWrapper'); sel.value = 'DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.'; sel.classList.remove('hidden'); wrp.classList.add('hidden'); wrp.classList.remove('flex'); updatePatientField('referredBy', sel.value); document.getElementById('p_refPrintText').innerText = patientDetails.referredBy; };
+// CM020 - Database Authentication Logout And State Persistence
+const initialIst=getIstDateTimeObj();
+let patientDetails=JSON.parse(localStorage.getItem(STORAGE_KEY_PATIENT))||{patientId:'',name:'',age:'',gender:'Male',referredBy:DEFAULT_DOCTOR_NAME,customDocName:'',customDocSpec:'',date:initialIst.dateStr,time:initialIst.timeStr,phone:''};
+let activeTests=JSON.parse(localStorage.getItem(STORAGE_KEY_TESTS))||[];
+let billItemsList=[];
+let selectedFilterDateStr=initialIst.dateStr;
+let currentMainView='report';
+let isBillSaved=false;
+let loadedMorningBills=[];
+let loadedEveningBills=[];
 
-const syncToBillModal = () => { document.getElementById('billPatientName').innerText = patientDetails.name || ''; document.getElementById('billPatientAge').innerText = patientDetails.age || ''; document.getElementById('billGenderSelect').value = patientDetails.gender || 'Male'; document.getElementById('genderPrint').innerText = patientDetails.gender || 'Male'; document.getElementById('billPpId_val').innerText = patientDetails.patientId || 'NEW'; handleGenderChange(); const rb = patientDetails.referredBy; const bs = document.getElementById('referredBySelect'); const bw = document.getElementById('referredCustomWrapper'); const isDef = Array.from(bs.options).some(o => o.value === rb && o.value !== 'CUSTOM'); if(isDef) { bs.value = rb; bs.classList.remove('hidden'); bw.classList.add('hidden'); bw.classList.remove('flex'); } else if (rb) { bs.value = 'CUSTOM'; bs.classList.add('hidden'); bw.classList.remove('hidden'); bw.classList.add('flex'); document.getElementById('referredByCustom').value = rb; } handleReferredByChange(); saveBillData(); };
-const syncTestsToBill = () => { for (let i = 1; i <= 6; i++) { document.getElementById(`inv_name_${i}`).value = ''; } activeTests.forEach((t, i) => { let mod = i % 6; let r = mod + 1; const el = document.getElementById(`inv_name_${r}`); el.value = el.value === '' ? t.name : el.value + ', ' + t.name; }); for (let i = 1; i <= 6; i++) { handleRowInput(i); } saveBillData(); };
-const handleGenderChange = () => { document.getElementById('genderPrint').innerText = document.getElementById('billGenderSelect').value; saveBillData(); };
-const handleReferredByChange = () => { const sel = document.getElementById('referredBySelect'); const wrp = document.getElementById('referredCustomWrapper'); const cust = document.getElementById('referredByCustom'); const prnt = document.getElementById('referredByPrint'); if (sel.value === 'CUSTOM') { sel.classList.add('hidden'); wrp.classList.remove('hidden'); wrp.classList.add('flex'); cust.focus(); prnt.innerText = cust.value; } else { sel.classList.remove('hidden'); wrp.classList.add('hidden'); wrp.classList.remove('flex'); prnt.innerText = sel.value; } saveBillData(); };
-const revertReferredBy = () => { document.getElementById('referredBySelect').value = 'DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH.'; document.getElementById('referredByCustom').value = ''; handleReferredByChange(); };
-const handleRowInput = (r) => { const v = document.getElementById(`inv_name_${r}`).value.trim(); const el = document.getElementById(`tableRow_${r}`); if (v === "") el.classList.add('empty-row'); else el.classList.remove('empty-row'); saveBillData(); };
-const initializePrintRows = () => { for (let i = 1; i <= 6; i++) handleRowInput(i); };
-const handleTableAmountChange = () => { let s = 0; for (let i = 1; i <= 6; i++) { s += parseFloat(document.getElementById(`inv_amt_${i}`).value) || 0; } document.getElementById('totalAmountDisplay').innerText = s.toFixed(2); document.getElementById('rupeesInWords').innerText = numToWords(Math.round(s)); saveBillData(); };
-const handleDateSelection = (el, id) => { if (!el.value) return; const d = new Date(el.value); const m = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"]; document.getElementById(id).innerText = `${("0"+d.getDate()).slice(-2)} ${m[d.getMonth()]} ${d.getFullYear()}`.toUpperCase(); saveBillData(); };
+function persistState(){localStorage.setItem(STORAGE_KEY_PATIENT,JSON.stringify(patientDetails));localStorage.setItem(STORAGE_KEY_TESTS,JSON.stringify(activeTests));}
+async function attemptLogin(){const u=document.getElementById('loginUsername').value.trim().toUpperCase();const p=document.getElementById('loginPassword').value.trim();const remember=document.getElementById('rememberMeCheck').checked;const e=document.getElementById('loginError');const btn=document.getElementById('loginBtn');if(!u||!p){e.innerHTML='<i class="fa-solid fa-circle-xmark mr-1"></i> Enter Username & Password!';e.classList.remove('hidden');return;}btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> VERIFYING...';try{const res=await fetch(`${LAB_WORKER_URL}?action=login&username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}`,{method:'GET',mode:'cors'});const data=await res.json();if(data.result==='success'||data.status==='success'){localStorage.setItem(STORAGE_KEY_AUTH,'true');sessionStorage.setItem(STORAGE_KEY_AUTH,'true');if(remember){localStorage.setItem(STORAGE_KEY_REMEMBER,u);}else{localStorage.removeItem(STORAGE_KEY_REMEMBER);}e.classList.add('hidden');dismissResetConfirm();checkAuth();notify('Database Login Verified!');}else{e.innerHTML=`<i class="fa-solid fa-circle-xmark mr-1"></i> ${data.message||'Invalid Database Credentials!'}`;e.classList.remove('hidden');}}catch(err){e.innerHTML='<i class="fa-solid fa-circle-xmark mr-1"></i> Worker Connection Error!';e.classList.remove('hidden');}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-right-to-bracket mr-1.5 icon-hd-shadow"></i> ACCESS SYSTEM';}}
+function executeLogout(){localStorage.removeItem(STORAGE_KEY_AUTH);sessionStorage.removeItem(STORAGE_KEY_AUTH);document.getElementById('loginPassword').value='';dismissResetConfirm();checkAuth();}
+function checkAuth(){dismissResetConfirm();const savedU=localStorage.getItem(STORAGE_KEY_REMEMBER);if(savedU){document.getElementById('loginUsername').value=savedU;document.getElementById('rememberMeCheck').checked=true;}if(localStorage.getItem(STORAGE_KEY_AUTH)==='true'||sessionStorage.getItem(STORAGE_KEY_AUTH)==='true'){document.body.classList.add('authenticated');initBillDefaults();}else{document.body.classList.remove('authenticated');}}
+function triggerResetConfirm(){document.getElementById('confirmModal').classList.add('active');}
+function dismissResetConfirm(){const m=document.getElementById('confirmModal');if(m){m.classList.remove('active');}}
+function executeReset(){const freshIst=getIstDateTimeObj();patientDetails={patientId:'',name:'',age:'',gender:'Male',referredBy:DEFAULT_DOCTOR_NAME,customDocName:'',customDocSpec:'',date:freshIst.dateStr,time:freshIst.timeStr,phone:''};activeTests=[];billItemsList=[];isBillSaved=false;document.getElementById('ppIdInput').value='';document.getElementById('mobileInput').value='';persistState();drawAll();syncReportTo80mmSlip();dismissResetConfirm();notify('All records and fields reset.');}
 
-const saveBillData = () => { isBillSaved = false; updatePrintBtnState(); const td = []; for (let i = 1; i <= 6; i++) td.push({ name: document.getElementById(`inv_name_${i}`).value, amt: document.getElementById(`inv_amt_${i}`).value }); const sel = document.getElementById('referredBySelect').value; const cust = document.getElementById('referredByCustom').value; document.getElementById('referredByPrint').innerText = (sel === 'CUSTOM') ? cust : sel; document.getElementById('genderPrint').innerText = document.getElementById('billGenderSelect').value; const d = { ppIdSearch: document.getElementById('ppIdInput').value, mobileSearch: document.getElementById('mobileInput').value, receiptNo: document.getElementById('billPpId_val').innerText, receiptDate: document.getElementById('receiptDate_display').innerText, patientName: document.getElementById('billPatientName').innerText, patientAge: document.getElementById('billPatientAge').innerText, patientSex: document.getElementById('billGenderSelect').value, referredBySelect: sel, referredByCustom: cust, totalAmount: document.getElementById('totalAmountDisplay').innerText, words: document.getElementById('rupeesInWords').innerText, tests: td }; localStorage.setItem('sanjeeva_billing_data_v3', JSON.stringify(d)); };
-const loadBillFormData = () => { const ds = localStorage.getItem('sanjeeva_billing_data_v3'); if (!ds) { document.getElementById('receiptDate_display').innerText = getFormattedTodayDate(); initializePrintRows(); handleReferredByChange(); handleGenderChange(); return; } try { const d = JSON.parse(ds); document.getElementById('ppIdInput').value = d.ppIdSearch || ''; document.getElementById('mobileInput').value = d.mobileSearch || ''; document.getElementById('billPpId_val').innerText = d.receiptNo || 'NEW'; document.getElementById('receiptDate_display').innerText = d.receiptDate || getFormattedTodayDate(); document.getElementById('billPatientName').innerText = d.patientName || ''; document.getElementById('billPatientAge').innerText = d.patientAge || ''; document.getElementById('billGenderSelect').value = d.patientSex || 'Male'; document.getElementById('genderPrint').innerText = d.patientSex || 'Male'; document.getElementById('referredBySelect').value = d.referredBySelect || "DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH."; document.getElementById('referredByCustom').value = d.referredByCustom || ""; handleReferredByChange(); if (d.tests && Array.isArray(d.tests)) { d.tests.forEach((t, i) => { if (i < 6) { document.getElementById(`inv_name_${i+1}`).value = t.name || ''; document.getElementById(`inv_amt_${i+1}`).value = t.amt || ''; } }); } handleTableAmountChange(); initializePrintRows(); } catch (e) { console.error(e); } };
+// CM021 - Validation View Switcher And 80mm Live Thermal Print Handlers
+function validateReportBeforeBill(){const pName=document.getElementById('p_name').value.trim();const pAge=document.getElementById('p_age').value.trim();const pGender=document.getElementById('p_gender').value.trim();if(!pName){showBillError('Please enter Patient Name before opening Bill!');return false;}if(!pAge){showBillError('Please enter Patient Age before opening Bill!');return false;}if(!pGender){showBillError('Please select Patient Gender before opening Bill!');return false;}if(activeTests.length===0){showBillError('Please select at least one Lab Test Profile and enter values!');return false;}let hasEnteredValue=false;activeTests.forEach(t=>{t.parameters.forEach(p=>{if(p.printEnabled!==false&&((p.valNum&&String(p.valNum).trim()!=='')||(p.value&&String(p.value).trim()!==''))){hasEnteredValue=true;}});});if(!hasEnteredValue){showBillError('Please enter test values/results in the Lab Report first!');return false;}return true;}
+function toggleMainView(){const sg=document.getElementById('selectionGrid');const rv=document.getElementById('reportViewWrapper');const bv=document.getElementById('billingViewWrapper');const rpBtn=document.getElementById('reportPrintBtn');const bpBtn=document.getElementById('billPrintBtn');const saveBtn=document.getElementById('commitBtn_9381');const topSearch=document.getElementById('topSearchControls');const tvText=document.getElementById('toggleViewText');if(currentMainView==='report'){if(!validateReportBeforeBill())return;currentMainView='bill';sg.classList.add('hidden');rv.classList.add('hidden');bv.classList.remove('hidden');bv.classList.add('flex');rpBtn.classList.add('hidden');bpBtn.classList.remove('hidden');saveBtn.classList.remove('hidden');topSearch.classList.add('hidden');tvText.innerText='Report';syncReportTo80mmSlip();fetchBillsForSelectedDate();}else{currentMainView='report';sg.classList.remove('hidden');rv.classList.remove('hidden');bv.classList.add('hidden');bv.classList.remove('flex');rpBtn.classList.remove('hidden');bpBtn.classList.add('hidden');saveBtn.classList.add('hidden');topSearch.classList.remove('hidden');tvText.innerText='Bill';}}
+function triggerReportPrint(){persistState();document.body.classList.remove('print-bill-mode');document.getElementById('p_refPrintText').innerText=patientDetails.referredBy||'';window.print();}
+function triggerBillPrint(){document.body.classList.add('print-bill-mode');window.print();setTimeout(()=>document.body.classList.remove('print-bill-mode'),1000);}
+function handleBillPrintClick(){if(!isBillSaved){document.getElementById('printWarningPopup').classList.add('active');return;}triggerBillPrint();}
 
-const performSearch_9281 = () => { 
-    const ppid = document.getElementById('ppIdInput').value.trim(); 
-    const mob = document.getElementById('mobileInput').value.trim(); 
-    const q = ppid || mob; 
-    
-    if (!q) { notify("Please enter PP ID or Mobile!"); return; } 
-    
-    document.getElementById('globalVerifyBtn').disabled = true; 
-    document.getElementById('globalVerifyIcon').className = 'fa-solid fa-spinner fa-spin'; 
-    
-    fetch(`${BILL_URL}?certNo=${encodeURIComponent(q)}`).then(r => r.json()).then(d => { 
-        if (d.status === "success") { 
-            isBillSaved = true; 
-            updatePrintBtnState(); 
-            const recNo = d.data['receiptNo'] || d.data['Receipt ID'] || ppid; 
-            const rDate = d.data['receiptDate'] || d.data['Receipt Date'] || getFormattedTodayDate(); 
-            const pName = d.data['patientName'] || d.data['Patient Name'] || ''; 
-            
-            document.getElementById('billPpId_val').innerText = recNo; 
-            document.getElementById('receiptDate_display').innerText = rDate; 
-            document.getElementById('billPatientName').innerText = pName; 
-            
-            patientDetails.patientId = recNo; 
-            patientDetails.name = pName; 
-            patientDetails.date = parseDBDate(rDate); 
-            
-            let finalMobile = mob || d.data['mobile'] || d.data['Mobile'] || d.data['phone'] || d.data['Contact'] || '';
-            
-            if (d.data['words'] && d.data['words'].startsWith('{')) { 
-                try { 
-                    const m = JSON.parse(d.data['words']); 
-                    document.getElementById('billPatientAge').innerText = m.age || ''; 
-                    document.getElementById('billGenderSelect').value = m.sex || 'Male'; 
-                    document.getElementById('genderPrint').innerText = m.sex || 'Male'; 
-                    document.getElementById('referredBySelect').value = m.referredBySelect || "CUSTOM"; 
-                    document.getElementById('referredByCustom').value = m.referredByCustom || m.referredBy || "DR. SELF"; 
-                    
-                    patientDetails.age = m.age || ''; 
-                    patientDetails.gender = m.sex || 'Male'; 
-                    patientDetails.referredBy = m.referredByCustom || m.referredBy || "DR. SELF"; 
-                    
-                    if(m.mobile) finalMobile = m.mobile; // Retrieve mobile from JSON payload
-                    
-                    handleReferredByChange(); 
-                    if (m.tests && Array.isArray(m.tests)) { 
-                        m.tests.forEach((t, i) => { 
-                            if (i < 6) { 
-                                document.getElementById(`inv_name_${i+1}`).value = t.name || ''; 
-                                document.getElementById(`inv_amt_${i+1}`).value = t.amt || ''; 
-                            } 
-                        }); 
-                    } 
-                    document.getElementById('rupeesInWords').innerText = m.plainWords || numToWords(Math.round(parseFloat(document.getElementById('totalAmountDisplay').innerText))); 
-                } catch(e) { 
-                    document.getElementById('rupeesInWords').innerText = d.data['words']; 
-                } 
-            } else { 
-                document.getElementById('rupeesInWords').innerText = d.data['words'] || 'Zero Rupees Only'; 
-            } 
-            
-            patientDetails.phone = finalMobile;
-            document.getElementById('mobileInput').value = finalMobile;
-            
-            handleTableAmountChange(); 
-            initializePrintRows(); 
-            persistState(); 
-            updatePatientFormUI(); 
-            syncToBillModal(); 
-            notify('Patient details loaded on both pages!'); 
-        } else { 
-            notify('No record found.'); 
-        } 
-    }).catch(e => notify('Database offline.')).finally(() => { 
-        document.getElementById('globalVerifyBtn').disabled = false; 
-        document.getElementById('globalVerifyIcon').className = 'fa-solid fa-check'; 
-    }); 
-};
+// CM022 - 80mm Live Receipt Syncing Save And Date-Wise Today Bills Rendering
+function initBillDefaults(){const nowIst=getIstDateTimeObj();selectedFilterDateStr=nowIst.dateStr;document.getElementById('billsDateBadge').innerText=selectedFilterDateStr;const yyyyMmDd=new Date(Date.now()+19800000).toISOString().split('T')[0];document.getElementById('billsFilterDatePicker').value=yyyyMmDd;syncReportTo80mmSlip();}
+function syncReportTo80mmSlip(){const nowIst=getIstDateTimeObj();document.getElementById('t80_pid').value=patientDetails.patientId||'NEW';document.getElementById('t80_date').value=formatAnyDateToStrictIst(patientDetails.date||nowIst.dateStr);document.getElementById('t80_time').value=patientDetails.time||nowIst.timeStr;document.getElementById('t80_name').value=toTitleCaseWords(patientDetails.name||'');document.getElementById('t80_age').value=patientDetails.age||'';document.getElementById('t80_gender').value=patientDetails.gender||'Male';const prevMap={};billItemsList.forEach(item=>{prevMap[item.name]=item.amount;});billItemsList=activeTests.slice(0,10).map(t=>({name:t.name,amount:prevMap[t.name]!==undefined?prevMap[t.name]:''}));render80mmTableRows();}
+function render80mmTableRows(){const tbody=document.getElementById('t80_tbody');tbody.innerHTML='';let total=0;if(billItemsList.length===0){tbody.innerHTML=`<tr><td colspan="2" style="padding:8px 2px; color:#64748b; font-size:9.5px; text-align:center;">No diagnosis tests selected</td></tr>`;}else{billItemsList.forEach((item,idx)=>{const numAmt=parseFloat(item.amount)||0;total+=numAmt;const tr=document.createElement('tr');tr.innerHTML=`<td style="text-align:left; padding:3.5px 2px; font-weight:700;">${item.name}</td><td style="text-align:right; padding:3.5px 2px; font-weight:800;"><span class="no-print-bill">₹ </span><input type="text" value="${item.amount}" placeholder="0.00" oninput="update80mmItemAmount(${idx}, this.value)" class="t-input-inline w-12 text-right font-black"></td>`;tbody.appendChild(tr);});}document.getElementById('t80_total').innerText='₹ '+total.toFixed(2);}
+function update80mmItemAmount(idx,val){const clean=val.replace(/[^0-9.]/g,'');if(billItemsList[idx])billItemsList[idx].amount=clean;isBillSaved=false;let total=0;billItemsList.forEach(it=>{total+=parseFloat(it.amount)||0;});document.getElementById('t80_total').innerText='₹ '+total.toFixed(2);}
+function sync80mmToStorage(){isBillSaved=false;patientDetails.patientId=document.getElementById('t80_pid').value.trim().toUpperCase();patientDetails.date=formatAnyDateToStrictIst(document.getElementById('t80_date').value);patientDetails.time=document.getElementById('t80_time').value.trim();patientDetails.name=toTitleCaseWords(document.getElementById('t80_name').value);patientDetails.age=document.getElementById('t80_age').value.trim();patientDetails.gender=document.getElementById('t80_gender').value;persistState();}
+async function performDatabaseVerify(){const ppid=document.getElementById('ppIdInput').value.trim();const mob=document.getElementById('mobileInput').value.trim();const q=ppid||mob;if(!q){notify('Enter Patient ID or 10-Digit Mobile!');return;}const btn=document.getElementById('globalVerifyBtn');btn.disabled=true;document.getElementById('globalVerifyIcon').className='fa-solid fa-spinner fa-spin';try{const res=await fetch(`${LAB_WORKER_URL}?action=search&certNo=${encodeURIComponent(q)}`);const d=await res.json();if(d.status==='success'&&d.data){const recNo=d.data.receipt_no||d.data.receiptNo||ppid||'NEW';const strictDate=formatAnyDateToStrictIst(d.data.receipt_date||d.data.receiptDate);const pName=toTitleCaseWords(d.data.patient_name||d.data.patientName||'');const pAge=d.data.patient_age||'';const pSex=d.data.patient_sex||'Male';const pMob=d.data.mobile_no||d.data.mobile||mob||'';const pRef=resolveFullDoctorNameFrontend(d.data.referred_by||'');patientDetails.patientId=recNo;patientDetails.name=pName;patientDetails.age=pAge;patientDetails.gender=pSex;patientDetails.date=strictDate;patientDetails.phone=pMob;patientDetails.referredBy=pRef;document.getElementById('ppIdInput').value=recNo;document.getElementById('mobileInput').value=pMob;persistState();updatePatientFormUI();syncReportTo80mmSlip();notify('Verified! Patient details loaded.');}else{notify('No matching patient record found.');}}catch(err){notify('Worker connection error.');}finally{btn.disabled=false;document.getElementById('globalVerifyIcon').className='fa-solid fa-check';}}
+function openSaveConfirmModal(){const bName=document.getElementById('t80_name').value.trim();let totalAmt=0;billItemsList.forEach(it=>{totalAmt+=parseFloat(it.amount)||0;});if(!bName){showBillError('Please enter Patient Name before saving!');return;}if(billItemsList.length===0){showBillError('Please select at least one Diagnosis Test!');return;}if(totalAmt<=0){showBillError('Please enter valid Test Amount before saving!');return;}document.getElementById('saveConfirmModal').classList.add('active');}
+function closeSaveConfirmModal(){document.getElementById('saveConfirmModal').classList.remove('active');}
+function confirmAndSaveBill(){closeSaveConfirmModal();handleSaveOrUpdateBill();}
+async function handleSaveOrUpdateBill(){document.getElementById('saveIcon').className='fa-solid fa-spinner fa-spin';document.getElementById('btnText_992').innerText='Saving...';const receiptNo=document.getElementById('t80_pid').value.trim().toUpperCase()||'NEW';const patientName=toTitleCaseWords(document.getElementById('t80_name').value.trim());const patientAge=document.getElementById('t80_age').value.trim();const patientSex=document.getElementById('t80_gender').value;const payMode=document.getElementById('t80_payMode').value||'Cash';const strictDate=formatAnyDateToStrictIst(document.getElementById('t80_date').value);const mobileNo=document.getElementById('mobileInput').value.trim();const referredBy=resolveFullDoctorNameFrontend(patientDetails.referredBy);let totalAmt=0;const cleanTests=billItemsList.slice(0,10).map(it=>{const a=parseFloat(it.amount)||0;totalAmt+=a;return{test_description:it.name,amount:a};});const wordsText=numToWords(Math.round(totalAmt));const payload={receipt_no:receiptNo,patient_name:patientName,patient_age:patientAge,patient_sex:patientSex,mobile_no:mobileNo,referred_by:referredBy,receipt_date:strictDate,total_amount:totalAmt,amount_in_words:`${wordsText} [${payMode}]`,tests:cleanTests};try{const res=await fetch(LAB_WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await res.json();if(data.status==='success'){isBillSaved=true;showBillSuccess(`Bill Saved Successfully! (${data.receipt_date})`);fetchBillsForSelectedDate();}else{showBillError('Save failed: '+(data.message||'Error'));}}catch(e){showBillError('Database connection error while saving.');}finally{document.getElementById('saveIcon').className='fa-solid fa-cloud-arrow-up';document.getElementById('btnText_992').innerText='Save';}}
+function handleBillsDateFilterChange(val){if(!val)return;selectedFilterDateStr=formatAnyDateToStrictIst(val);document.getElementById('billsDateBadge').innerText=selectedFilterDateStr;fetchBillsForSelectedDate();}
+async function fetchBillsForSelectedDate(){const icon=document.getElementById('billsRefreshIcon');if(icon)icon.className='fa-solid fa-spinner fa-spin';try{const res=await fetch(`${LAB_WORKER_URL}?action=billsByDate&date=${encodeURIComponent(selectedFilterDateStr)}`);const data=await res.json();if(data.status==='success'){loadedMorningBills=(data.morning||[]).slice(0,100);loadedEveningBills=(data.evening||[]).slice(0,100);renderShiftBillsTables();}}catch(e){notify('Unable to load date bills.');}finally{if(icon)icon.className='fa-solid fa-arrows-rotate';}}
+function renderShiftBillsTables(){renderSingleShiftTable('morning',loadedMorningBills,'morningBillsTbody','mornTotalAmt','mornCashAmt','mornOnlineAmt');renderSingleShiftTable('evening',loadedEveningBills,'eveningBillsTbody','eveTotalAmt','eveCashAmt','eveOnlineAmt');}
+function renderSingleShiftTable(shiftKey,list,tbodyId,totalElId,cashElId,onlineElId){const tbody=document.getElementById(tbodyId);tbody.innerHTML='';let sumTotal=0,sumCash=0,sumOnline=0;if(!list||list.length===0){tbody.innerHTML=`<tr><td colspan="5" class="text-center py-5 text-slate-400 font-bold">No Bills Found For This Shift</td></tr>`;}else{list.forEach((row,idx)=>{const amt=parseFloat(row.total_amount)||0;sumTotal+=amt;const isOnline=String(row.amount_in_words||'').toLowerCase().includes('[online]');if(isOnline)sumOnline+=amt;else sumCash+=amt;const testCount=Array.isArray(row.tests)?row.tests.length:0;const tr=document.createElement('tr');tr.className='hover:bg-teal-50/60 transition-colors';tr.innerHTML=`<td class="text-center font-black text-slate-600">${idx+1}</td><td class="text-center font-black text-teal-800">${row.receipt_no||'NEW'}</td><td class="text-left font-black text-slate-900">${toTitleCaseWords(row.patient_name||'')}</td><td class="text-center"><button type="button" onclick="openBillTestsModal('${shiftKey}', ${idx})" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 font-black text-[10px]" title="View Diagnosis Tests"><i class="fa-solid fa-eye text-teal-700"></i><span>${testCount}</span></button></td><td class="text-right font-black text-emerald-700">₹ ${amt.toFixed(2)}</td>`;tbody.appendChild(tr);});}document.getElementById(totalElId).innerText='₹'+sumTotal.toFixed(0);document.getElementById(cashElId).innerText='₹'+sumCash.toFixed(0);document.getElementById(onlineElId).innerText='₹'+sumOnline.toFixed(0);}
+function openBillTestsModal(shiftKey,idx){const list=shiftKey==='morning'?loadedMorningBills:loadedEveningBills;const row=list[idx];if(!row)return;document.getElementById('tdModalPatient').innerText=`${toTitleCaseWords(row.patient_name)} (${row.receipt_no})`;document.getElementById('tdModalMeta').innerText=`${row.created_at||row.receipt_date} | Age: ${row.patient_age||'-'} | ${row.patient_sex||'-'}`;const container=document.getElementById('tdModalList');container.innerHTML='';const tests=Array.isArray(row.tests)?row.tests:[];if(tests.length===0){container.innerHTML=`<div class="py-3 text-center text-slate-400">No individual test rows recorded</div>`;}else{tests.forEach((t,i)=>{const div=document.createElement('div');div.className='py-1.5 flex justify-between items-center font-bold';div.innerHTML=`<span class="text-slate-800">${i+1}. ${t.name}</span><span class="text-teal-900 font-black">₹ ${(parseFloat(t.amount)||0).toFixed(2)}</span>`;container.appendChild(div);});}document.getElementById('tdModalTotal').innerText='₹ '+(parseFloat(row.total_amount)||0).toFixed(2);document.getElementById('testDetailsModal').classList.add('active');}
+function showBillSuccess(m){document.getElementById('billSuccessText').innerHTML=m;document.getElementById('billSuccessPopup').classList.add('active');}
+function showBillError(m){document.getElementById('billErrorText').innerHTML=m;document.getElementById('billErrorPopup').classList.add('active');}
+function closeBillSuccessPopup(){document.getElementById('billSuccessPopup').classList.remove('active');}
+function closeBillErrorPopup(){document.getElementById('billErrorPopup').classList.remove('active');}
 
-const handleSaveOrUpdate_7182 = () => { 
-    document.getElementById('saveIcon').className = 'fa-solid fa-spinner fa-spin'; 
-    document.getElementById('btnText_992').innerText = 'Saving...'; 
-    const td = []; 
-    for (let i = 1; i <= 6; i++) td.push({ name: document.getElementById(`inv_name_${i}`).value.trim(), amt: document.getElementById(`inv_amt_${i}`).value.trim() }); 
-    const sel = document.getElementById('referredBySelect').value; 
-    const cst = document.getElementById('referredByCustom').value; 
-    
-    // Package all extra metadata including the Mobile Number for future retrieval
-    const wp = { 
-        age: document.getElementById('billPatientAge').innerText.trim(), 
-        sex: document.getElementById('billGenderSelect').value, 
-        referredBy: (sel === 'CUSTOM') ? cst : sel, 
-        referredBySelect: sel, 
-        referredByCustom: cst, 
-        mobile: document.getElementById('mobileInput').value.trim(),
-        tests: td, 
-        plainWords: document.getElementById('rupeesInWords').innerText.trim() 
-    }; 
-    
-    const data = { 
-        certNo: document.getElementById('ppIdInput').value.trim() || document.getElementById('mobileInput').value.trim() || document.getElementById('billPpId_val').innerText.trim(), 
-        receiptNo: document.getElementById('billPpId_val').innerText.trim(), 
-        receiptDate: document.getElementById('receiptDate_display').innerText.trim(), 
-        amount: document.getElementById('totalAmountDisplay').innerText.trim(), 
-        patientName: document.getElementById('billPatientName').innerText.trim(), 
-        onDate: document.getElementById('receiptDate_display').innerText.trim(), 
-        words: JSON.stringify(wp) 
-    }; 
-    
-    fetch(BILL_URL, { method: 'POST', body: JSON.stringify(data) }).then(r => r.json()).then(r => { 
-        if (r.status === 'success') { 
-            document.getElementById('billPpId_val').innerText = r.receiptNo; 
-            document.getElementById('ppIdInput').value = r.receiptNo; 
-            saveBillData(); 
-            isBillSaved = true; 
-            updatePrintBtnState(); 
-            showBillSuccess('Laboratory Bill Saved Successfully! PP ID: ' + r.receiptNo); 
-        } else { 
-            showBillError('Sync failed: ' + r.message); 
-        } 
-    }).catch(e => { 
-        isBillSaved = true; 
-        updatePrintBtnState(); 
-        showBillSuccess('Saved locally for now.'); 
-    }).finally(() => { 
-        document.getElementById('saveIcon').className = 'fa-solid fa-cloud-arrow-up'; 
-        document.getElementById('btnText_992').innerText = 'Save'; 
-    }); 
-};
+// CM023 - Multi-Page Lab Report Rendering And Custom Profile Controls
+function updatePatientField(f,v){patientDetails[f]=v;persistState();if(currentMainView==='bill')syncReportTo80mmSlip();}
+function toggleProfile(id,cb){if(cb.checked){if(activeTests.some(t=>t.id===id))return;const tpl=TEMPLATE_TESTS.find(t=>t.id===id);activeTests.push({...tpl,uniqueId:tpl.id+'-'+Date.now(),hasValueColumn:true,parameters:tpl.parameters.map(p=>({...p,valNum:p.valNum||'',value:p.value||'',printEnabled:true}))});persistState();drawActiveTests();drawSelectionGrid();syncReportTo80mmSlip();notify('Added '+tpl.name);}else{activeTests=activeTests.filter(t=>t.id!==id);persistState();drawActiveTests();drawSelectionGrid();syncReportTo80mmSlip();notify('Removed profile.');}}
+function addCustomProfileCard(){const uid='custom-'+Date.now();activeTests.push({id:'custom',uniqueId:uid,name:'Custom Lab Profile (Click to Rename)',category:'Custom',isCustom:true,hasValueColumn:true,parameters:[{name:'Custom Test Parameter 1',valNum:'',value:'',unit:'-',normalRange:'-',suggest:'suggest_pos_neg',printEnabled:true}]});persistState();drawActiveTests();drawSelectionGrid();syncReportTo80mmSlip();}
+function updateProfileTitle(uid,newTitle){activeTests=activeTests.map(t=>{if(t.uniqueId===uid){t.name=newTitle;}return t;});persistState();syncReportTo80mmSlip();}
+function addParameterRowToProfile(uid){activeTests=activeTests.map(t=>{if(t.uniqueId===uid){t.parameters.push({name:'New Test Parameter',valNum:'',value:'',unit:'-',normalRange:'-',suggest:'suggest_pos_neg',printEnabled:true});}return t;});persistState();drawActiveTests();}
+function removeParameterRowFromProfile(uid,pidx){activeTests=activeTests.map(t=>{if(t.uniqueId===uid){t.parameters.splice(pidx,1);}return t;});persistState();drawActiveTests();}
+function updateParameterValue(uid,pidx,f,v){activeTests=activeTests.map(t=>{if(t.uniqueId===uid){t.parameters[pidx][f]=v;}return t;});persistState();}
+function toggleParamRowPrint(uid,pidx,chk){activeTests=activeTests.map(t=>{if(t.uniqueId===uid){t.parameters[pidx].printEnabled=chk;}return t;});persistState();drawActiveTests();}
+function buildSingleTestCardElement(t){const c=document.createElement('div');c.className='test-card border border-slate-300 rounded-md p-1.5 relative shadow-sm bg-white/95';let rws='';t.parameters.forEach((p,pidx)=>{const chk=p.printEnabled!==false;const sc=chk?'':'row-unchecked row-unchecked-print opacity-40';const dl=p.suggest?`list="${p.suggest}"`:(t.isCustom?`list="suggest_pos_neg"`:'');rws+=`<tr id="row-${t.uniqueId}-${pidx}" class="border-b border-slate-200/80 ${sc}"><td class="py-0.5 px-0.5 text-center print-hidden w-6"><input type="checkbox" class="w-3.5 h-3.5 accent-teal-700 cursor-pointer" ${chk?'checked':''} onchange="toggleParamRowPrint('${t.uniqueId}', ${pidx}, this.checked)"></td><td class="py-0.5 font-extrabold text-slate-900"><input type="text" value="${p.name}" oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'name', this.value)" class="direct-input font-extrabold text-[11px]"></td><td class="py-0.5 text-center font-black text-slate-950"><input type="text" value="${p.valNum||''}" oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'valNum', this.value)" class="direct-input text-center text-slate-950 font-black text-[11.5px]"></td><td class="py-0.5 text-center font-black text-teal-950"><input type="text" value="${p.value||''}" ${dl} oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'value', this.value)" class="direct-input text-center text-teal-900 font-black text-[12px]"></td><td class="py-0.5 text-center text-slate-800"><input type="text" value="${p.unit||''}" oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'unit', this.value)" class="direct-input text-center font-extrabold text-[10.5px]"></td><td class="py-0.5 text-center text-slate-800"><input type="text" value="${p.normalRange||''}" oninput="updateParameterValue('${t.uniqueId}', ${pidx}, 'normalRange', this.value)" class="direct-input text-center font-extrabold text-[10.5px]"></td><td class="py-0.5 text-center print-hidden w-6"><button type="button" onclick="removeParameterRowFromProfile('${t.uniqueId}', ${pidx})" class="text-slate-300 hover:text-rose-600 text-xs" title="Delete Row"><i class="fa-solid fa-trash-can"></i></button></td></tr>`;});const headerColumns=`<th class="py-0.5 w-6 print-hidden"></th><th class="py-0.5 w-4/12">Parameter</th><th class="py-0.5 w-2/12 text-center">Value</th><th class="py-0.5 w-2/12 text-center">Result</th><th class="py-0.5 w-2/12 text-center">Unit</th><th class="py-0.5 w-2/12 text-center">Reference Range</th><th class="py-0.5 w-6 print-hidden"></th>`;c.innerHTML=`<div class="flex justify-between items-center border-b-2 border-teal-800 pb-0.5 mb-1 bg-teal-50/90 px-2 py-0.5 rounded"><input type="text" value="${t.name}" oninput="updateProfileTitle('${t.uniqueId}', this.value)" class="direct-input text-[11.5px] font-black text-teal-950 uppercase tracking-wider w-full mr-2"><div class="flex items-center gap-2 shrink-0 print-hidden"><button type="button" onclick="addParameterRowToProfile('${t.uniqueId}')" class="px-2 py-0.5 bg-teal-700 hover:bg-teal-800 text-white rounded text-[9px] font-black uppercase">+ Row</button><button type="button" onclick="activeTests = activeTests.filter(x => x.uniqueId !== '${t.uniqueId}'); persistState(); drawActiveTests(); drawSelectionGrid(); syncReportTo80mmSlip();" class="p-0.5 text-slate-400 hover:text-red-600 transition-colors"><i class="fa-solid fa-xmark text-base"></i></button></div></div><table class="w-full text-left text-[11px]"><thead><tr class="border-b-2 border-slate-200 text-teal-950 font-black uppercase text-[9.5px] tracking-wider">${headerColumns}</tr></thead><tbody>${rws}</tbody></table>`;return c;}
+function createExtraA4PageElement(pageCards,isLastPage){const pageEl=document.createElement('div');pageEl.className='a4-page'+(isLastPage?' last-print-page':'');pageEl.innerHTML=`<div class="page-border"><div class="corner-ornament corner-tl"></div><div class="corner-dot dot-tl"></div><div class="corner-ornament corner-tr"></div><div class="corner-dot dot-tr"></div><div class="corner-ornament corner-bl"></div><div class="corner-dot dot-bl"></div><div class="corner-ornament corner-br"></div><div class="corner-dot dot-br"></div></div><div class="w-full relative z-20 px-3 pt-2"><div class="flex items-center justify-between gap-3 border-b-[3px] border-teal-800 pb-2.5 mb-2.5"><div class="flex items-center gap-3"><img src="${HOSPITAL_LOGO_URL}" alt="Sanjeeva Hospital Logo" class="w-[23.5mm] h-[23.5mm] object-contain shrink-0 drop-shadow-sm"><div class="flex flex-col justify-center items-start"><h1 class="hd-hospital-title mb-1">${HOSPITAL_NAME_TEXT}</h1><p class="text-[11px] font-extrabold text-emerald-800 tracking-wider uppercase mb-1.5 leading-snug">Health Care With Ethics - Diagnostic Laboratory Division</p><div class="inline-block bg-transparent text-black text-[11.5px] font-black tracking-[0.16em] uppercase px-3.5 py-0.5 rounded border-2 border-black">ARJUN DIAGNOSTIC SERVICES</div></div></div><div class="flex flex-col items-end justify-center text-right shrink-0"><div class="flex items-center justify-end gap-1.5 text-[13.5px] font-black text-teal-950"><span>${HOSPITAL_PHONE_TEXT}</span><i class="fa-solid fa-phone-volume text-teal-700 text-xs icon-hd-shadow"></i></div><div class="flex items-center justify-end gap-1.5 text-[10.5px] font-extrabold text-teal-800 mt-1"><span>${HOSPITAL_WEBSITE_URL}</span><i class="fa-solid fa-globe text-teal-700 text-xs icon-hd-shadow"></i></div></div></div><div class="bg-slate-50 border-2 border-teal-800/30 rounded-lg p-2 mb-2.5 grid grid-cols-12 gap-x-2 gap-y-1.5 text-[11.5px] font-extrabold relative z-20 shadow-sm"><div class="col-span-6 flex items-center space-x-1.5"><span class="text-teal-900 font-black uppercase tracking-wider text-[10px] w-28 shrink-0 flex items-center gap-1.5"><i class="fa-solid fa-user-injured text-teal-700 text-xs w-4 text-center icon-hd-shadow"></i><span>Patient Name:</span></span><input type="text" value="${patientDetails.name||''}" readonly class="direct-input text-slate-950 font-black text-[12px]"></div><div class="col-span-3 flex items-center space-x-1"><span class="text-teal-900 font-black uppercase tracking-wider text-[10px] w-12 shrink-0 flex items-center gap-1"><i class="fa-solid fa-hourglass-half text-teal-700 text-xs w-3.5 text-center icon-hd-shadow"></i><span>Age:</span></span><input type="text" value="${patientDetails.age||''}" readonly class="direct-input text-slate-950 font-black text-[12px] w-full"></div><div class="col-span-3 flex items-center space-x-1"><span class="text-teal-900 font-black uppercase tracking-wider text-[10px] w-16 shrink-0 flex items-center gap-1"><i class="fa-solid fa-venus-mars text-teal-700 text-xs w-3.5 text-center icon-hd-shadow"></i><span>Gender:</span></span><input type="text" value="${patientDetails.gender||'Male'}" readonly class="direct-input text-slate-950 font-black text-[11.5px] w-full"></div><div class="col-span-6 flex items-center space-x-1.5"><span class="text-teal-900 font-black uppercase tracking-wider text-[10px] w-28 shrink-0 flex items-center gap-1.5"><i class="fa-solid fa-user-doctor text-teal-700 text-xs w-4 text-center icon-hd-shadow"></i><span>Referred By:</span></span><input type="text" value="${patientDetails.referredBy||''}" readonly class="direct-input text-slate-950 font-black w-full text-[10.5px]"></div><div class="col-span-3 flex items-center space-x-1 relative"><span class="text-teal-900 font-black uppercase tracking-wider text-[9.5px] shrink-0 flex items-center gap-1"><i class="fa-solid fa-calendar-days text-teal-700 text-[10.5px] icon-hd-shadow"></i><span>Date:</span></span><input type="text" value="${patientDetails.date||''}" readonly class="direct-input text-slate-950 font-black w-full text-[10.5px]"></div><div class="col-span-3 flex items-center space-x-1 relative"><span class="text-teal-900 font-black uppercase tracking-wider text-[9.5px] shrink-0 flex items-center gap-1"><i class="fa-solid fa-stopwatch text-teal-700 text-[11px] icon-hd-shadow"></i><span>Time:</span></span><input type="text" value="${patientDetails.time||''}" readonly class="direct-input text-slate-950 font-black w-full text-[10.5px]"></div></div><div class="relative z-20 min-h-[175mm]"><div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.06] select-none z-10"><img src="${HOSPITAL_LOGO_URL}" alt="Watermark Logo" class="w-[120mm] h-[120mm] object-contain"></div><div class="extra-tests-grid space-y-2 relative z-20"></div></div></div><div class="w-full relative z-20 px-3 pb-2"><div class="border-t-[2.5px] border-teal-800 pt-1.5 text-center"><p class="text-[10.5px] font-black text-slate-900 tracking-wide flex items-center justify-center gap-1.5"><i class="fa-solid fa-location-dot text-teal-700 icon-hd-shadow"></i><span>${HOSPITAL_ADDRESS_TEXT}</span></p><div class="flex justify-center items-center gap-6 text-[10px] font-extrabold text-teal-950 mt-0.5"><span class="flex items-center gap-1.5"><i class="fa-solid fa-phone-volume text-teal-700 icon-hd-shadow"></i><span>Call: ${HOSPITAL_PHONE_TEXT}</span></span><span class="flex items-center gap-1.5"><i class="fa-solid fa-envelope text-teal-700 icon-hd-shadow"></i><span>${HOSPITAL_EMAIL_TEXT}</span></span><span class="flex items-center gap-1.5"><i class="fa-solid fa-globe text-teal-700 icon-hd-shadow"></i><span>${HOSPITAL_WEBSITE_URL}</span></span></div></div></div>`;const grid=pageEl.querySelector('.extra-tests-grid');pageCards.forEach(t=>{grid.appendChild(buildSingleTestCardElement(t));});return pageEl;}
+function drawSelectionGrid(){const g=document.getElementById('selectionGrid');g.innerHTML='';TEMPLATE_TESTS.forEach((t,idx)=>{const isAct=activeTests.some(x=>x.id===t.id);const lbl=document.createElement('label');lbl.className=`flex items-center justify-start gap-1.5 p-1 rounded border cursor-pointer transition-all select-none h-full ${isAct?'bg-teal-700/80 border-teal-500 text-white shadow-inner':'bg-white/10 border-teal-800/50 text-teal-100 hover:bg-white/20'}`;lbl.innerHTML=`<input type="checkbox" class="sr-only" ${isAct?'checked':''} onchange="toggleProfile('${t.id}', this)"><div class="w-3.5 h-3.5 rounded-sm border flex items-center justify-center shrink-0 ${isAct?'bg-teal-500 border-teal-400':'border-teal-600/50 bg-black/20'}"><i class="fa-solid fa-check text-[9px] ${isAct?'text-white':'opacity-0'}"></i></div><span class="text-[9px] font-black leading-tight uppercase tracking-wider line-clamp-2">${idx+1}. ${t.name}</span>`;g.appendChild(lbl);});const cBtn=document.createElement('button');cBtn.type='button';cBtn.onclick=addCustomProfileCard;cBtn.className='flex items-center justify-start gap-1.5 p-1 rounded border border-dashed border-teal-500/70 bg-teal-900/40 text-teal-200 hover:bg-teal-800 hover:text-white transition-all h-full cursor-pointer';cBtn.innerHTML=`<i class="fa-solid fa-plus text-xs shrink-0"></i><span class="text-[9px] font-black leading-tight uppercase tracking-wider">15. + Add Custom Profile</span>`;g.appendChild(cBtn);}
+function drawActiveTests(){const page1Sheet=document.getElementById('printSheetPage1');const g1=document.getElementById('selectedTestsGrid');const extraContainer=document.getElementById('extraPagesContainer');const e=document.getElementById('emptyStatePlaceholder');g1.innerHTML='';extraContainer.innerHTML='';if(activeTests.length===0){e.classList.remove('hidden');page1Sheet.classList.add('last-print-page');return;}e.classList.add('hidden');const pages=[[]];let currentPageIdx=0;let currentUnits=0;activeTests.forEach(t=>{const activeRowCount=t.parameters.filter(p=>p.printEnabled!==false).length||1;const cardUnits=16+(activeRowCount*6.8);const maxAllowed=currentPageIdx===0?PAGE1_MAX_UNITS:PAGE2_MAX_UNITS;if(pages[currentPageIdx].length>0&&(currentUnits+cardUnits>maxAllowed)){currentPageIdx++;pages[currentPageIdx]=[];currentUnits=0;}pages[currentPageIdx].push(t);currentUnits+=cardUnits;});pages[0].forEach(t=>{g1.appendChild(buildSingleTestCardElement(t));});if(pages.length===1){page1Sheet.classList.add('last-print-page');}else{page1Sheet.classList.remove('last-print-page');for(let i=1;i<pages.length;i++){const isLast=(i===pages.length-1);extraContainer.appendChild(createExtraA4PageElement(pages[i],isLast));}}if(window.lucide)lucide.createIcons();}
+function updatePatientFormUI(){const nowIst=getIstDateTimeObj();document.getElementById('p_name').value=patientDetails.name||'';document.getElementById('p_age').value=patientDetails.age||'';document.getElementById('p_gender').value=patientDetails.gender||'Male';document.getElementById('p_date').value=patientDetails.date||nowIst.dateStr;document.getElementById('p_time').value=patientDetails.time||nowIst.timeStr;document.getElementById('mobileInput').value=patientDetails.phone||'';const rb=resolveFullDoctorNameFrontend(patientDetails.referredBy||DEFAULT_DOCTOR_NAME);const sel=document.getElementById('p_referredBySelect');const wrp=document.getElementById('p_refCustomWrapper');const isDef=Array.from(sel.options).some(o=>o.value===rb&&o.value!=='CUSTOM');if(isDef){sel.value=rb;sel.classList.remove('hidden');wrp.classList.add('hidden');wrp.classList.remove('flex');}else{sel.value='CUSTOM';sel.classList.add('hidden');wrp.classList.remove('hidden');wrp.classList.add('flex');document.getElementById('p_refCustomDocName').value=patientDetails.customDocName||rb;document.getElementById('p_refCustomDocSpec').value=patientDetails.customDocSpec||'';}document.getElementById('p_refPrintText').innerText=rb;}
+function handleReportRefChange(){const sel=document.getElementById('p_referredBySelect');const wrp=document.getElementById('p_refCustomWrapper');const docInput=document.getElementById('p_refCustomDocName');const specInput=document.getElementById('p_refCustomDocSpec');if(sel.value==='CUSTOM'){sel.classList.add('hidden');wrp.classList.remove('hidden');wrp.classList.add('flex');docInput.value='';specInput.value='MBBS';docInput.focus();patientDetails.customDocName='';patientDetails.customDocSpec='MBBS';updatePatientField('referredBy','');}else{updatePatientField('referredBy',sel.value);}document.getElementById('p_refPrintText').innerText=patientDetails.referredBy;}
+function revertReportRef(){const sel=document.getElementById('p_referredBySelect');const wrp=document.getElementById('p_refCustomWrapper');sel.value=DEFAULT_DOCTOR_NAME;sel.classList.remove('hidden');wrp.classList.add('hidden');wrp.classList.remove('flex');updatePatientField('referredBy',sel.value);document.getElementById('p_refPrintText').innerText=patientDetails.referredBy;}
+function drawAll(){drawSelectionGrid();drawActiveTests();updatePatientFormUI();}
 
-const doBillResetSync = () => { isBillSaved = false; updatePrintBtnState(); localStorage.removeItem('sanjeeva_billing_data_v3'); document.getElementById('ppIdInput').value = ''; document.getElementById('mobileInput').value = ''; document.getElementById('billPpId_val').innerText = 'NEW'; document.getElementById('receiptDate_display').innerText = getFormattedTodayDate(); document.getElementById('billPatientName').innerText = ''; document.getElementById('billPatientAge').innerText = ''; document.getElementById('billGenderSelect').value = 'Male'; document.getElementById('genderPrint').innerText = 'Male'; document.getElementById('referredBySelect').value = "DR. R. ANJANEYULU M.B.B.S., M.D. (PAED) BCH."; document.getElementById('referredByCustom').value = ""; handleReferredByChange(); for (let i = 1; i <= 6; i++) { document.getElementById(`inv_name_${i}`).value = ''; document.getElementById(`inv_amt_${i}`).value = ''; } handleTableAmountChange(); initializePrintRows(); syncToBillModal(); };
-const showBillSuccess = (m) => { document.getElementById('billSuccessText').innerHTML = m; document.getElementById('billSuccessPopup').style.display = 'flex'; };
-const showBillError = (m) => { document.getElementById('billErrorText').innerHTML = m; document.getElementById('billErrorPopup').style.display = 'flex'; };
-const closeBillSuccessPopup = () => { document.getElementById('billSuccessPopup').style.display = 'none'; };
-const closeBillErrorPopup = () => { document.getElementById('billErrorPopup').style.display = 'none'; };
-
-document.addEventListener('keydown', function(e) { if (e.key === 'Enter') { if (e.target.id === 'loginUsername') { e.preventDefault(); document.getElementById('loginPassword').focus(); return; } if (e.target.id === 'loginPassword') { e.preventDefault(); document.getElementById('loginBtn').click(); return; } if (e.target.id === 'ppIdInput') { e.preventDefault(); document.getElementById('mobileInput').focus(); return; } if (e.target.id === 'mobileInput') { e.preventDefault(); document.getElementById('globalVerifyBtn').click(); return; } if ((e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') && e.target.type !== 'button') { e.preventDefault(); const formArea = document.querySelector('body.authenticated main:not(.hidden)'); if (!formArea) return; const inputs = Array.from(formArea.querySelectorAll('input:not([type="hidden"]):not([disabled]), select:not([disabled])')).filter(i => i.offsetParent !== null && i.style.display !== 'none'); const index = inputs.indexOf(e.target); if (index > -1 && index + 1 < inputs.length) { inputs[index + 1].focus(); if (typeof inputs[index + 1].select === 'function') { inputs[index + 1].select(); } } } } });
-window.onload = function() { checkAuth(); drawAll(); if(window.lucide) lucide.createIcons(); updatePrintBtnState(); };
+// CM024 - PWA Manifest Branding And Keyboard Initialization
+function applyConfiguredLinksAndBranding(){document.title=FEVICON_TITLE_TEXT;document.getElementById('faviconLink').href=FAVICON_ICON_URL;document.getElementById('appleTouchIconLink').href=PWA_APP_ICON_URL;document.getElementById('loginLogoImg').src=HOSPITAL_LOGO_URL;document.getElementById('reportHeaderLogo').src=HOSPITAL_LOGO_URL;document.getElementById('reportWatermarkLogo').src=HOSPITAL_LOGO_URL;document.getElementById('loginHospitalTitle').innerText=HOSPITAL_NAME_TEXT;document.getElementById('reportHospitalName').innerText=HOSPITAL_NAME_TEXT;document.getElementById('headerPhoneText').innerText=HOSPITAL_PHONE_TEXT;document.getElementById('headerWebsiteText').innerText=HOSPITAL_WEBSITE_URL;document.getElementById('footerAddressText').innerText=HOSPITAL_ADDRESS_TEXT;document.getElementById('footerPhoneText').innerText="Call: "+HOSPITAL_PHONE_TEXT;document.getElementById('footerEmailText').innerText=HOSPITAL_EMAIL_TEXT;document.getElementById('footerWebsiteText').innerText=HOSPITAL_WEBSITE_URL;const manifestObj={name:HOSPITAL_NAME_TEXT+" - Laboratory",short_name:PWA_APP_SHORT_NAME,start_url:window.location.href,display:"standalone",background_color:"#ffffff",theme_color:"#0f766e",icons:[{src:PWA_APP_ICON_URL,sizes:"192x192",type:"image/png",purpose:"any maskable"},{src:PWA_APP_ICON_URL,sizes:"512x512",type:"image/png",purpose:"any maskable"}]};const manifestBlob=new Blob([JSON.stringify(manifestObj)],{type:'application/manifest+json'});document.getElementById('manifestLink').href=URL.createObjectURL(manifestBlob);if('serviceWorker' in navigator){const swCode="self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',()=>{});";const swBlob=new Blob([swCode],{type:'application/javascript'});navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});}}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'){if(e.target.id==='loginUsername'){e.preventDefault();document.getElementById('loginPassword').focus();return;}if(e.target.id==='loginPassword'){e.preventDefault();document.getElementById('loginBtn').click();return;}if(e.target.id==='ppIdInput'){e.preventDefault();document.getElementById('mobileInput').focus();return;}if(e.target.id==='mobileInput'){e.preventDefault();document.getElementById('globalVerifyBtn').click();return;}if((e.target.tagName==='INPUT'||e.target.tagName==='SELECT')&&e.target.type!=='button'){e.preventDefault();const formArea=document.querySelector('body.authenticated main:not(.hidden)');if(!formArea)return;const inputs=Array.from(formArea.querySelectorAll('input:not([type="hidden"]):not([disabled]), select:not([disabled])')).filter(i=>i.offsetParent!==null&&i.style.display!=='none');const index=inputs.indexOf(e.target);if(index>-1&&index+1<inputs.length){inputs[index+1].focus();if(typeof inputs[index+1].select==='function'){inputs[index+1].select();}}}}});
+window.onload=function(){dismissResetConfirm();applyConfiguredLinksAndBranding();checkAuth();drawAll();updateLiveIstHeaderClock();setInterval(updateLiveIstHeaderClock,15000);if(window.lucide)lucide.createIcons();};
 </script>
 </body>
 </html>
